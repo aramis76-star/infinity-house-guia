@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Ajedrez con Gimi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4FAF7;--fg:#12302d;--card:#fff;--ac:#0E6E73;--bt:#fff;--sun:#FFC94A;--hib:#E8416A;--w:min(94vw,480px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2220;--fg:#e6f4ef;--card:#17332f;--ac:#5CC8C0;--bt:#0d2220}}
+:root[data-theme="dark"]{--bg:#0d2220;--fg:#e6f4ef;--card:#17332f;--ac:#5CC8C0;--bt:#0d2220}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 17px/1.4 'Baloo 2',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0 24px}
+h1{margin:0;font-size:28px;font-weight:700}
+#say{width:var(--w);display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:18px;padding:10px 14px;box-sizing:border-box;min-height:92px}
+#say.warn{outline:3px solid var(--hib)}
+#say .av{font-size:36px;line-height:1}
+#bd{width:var(--w);height:var(--w);display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border-radius:10px;overflow:hidden;box-shadow:0 0 0 4px var(--ac)}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:400 calc(var(--w)/8*.78)/1 "Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif;user-select:none}
+.sq:focus-visible{outline:4px solid var(--hib);outline-offset:-4px}
+.lt{background:#EAF6F0}.dk{background:#7CC3B6}
+.sq.sel{background:#FFD65C}
+.sq.last::before{content:"";position:absolute;inset:0;background:rgba(255,201,74,.45)}
+.sq.tg::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(14,110,115,.6)}
+.sq.tg.hx::after{width:84%;height:84%;background:none;border:4px solid rgba(232,65,106,.85)}
+.sq.chk{background:#F58CA3}
+.sq.hint{box-shadow:inset 0 0 0 4px var(--hib)}
+.pc{position:relative;z-index:1}
+.pc.w{color:#fff;text-shadow:0 0 2px #0b2a28,0 0 2px #0b2a28,0 0 3px #0b2a28}
+.pc.b{color:#0f2a28}
+.sq small{position:absolute;font:500 10px/1 'Baloo 2',system-ui,sans-serif;opacity:.65;color:#0f2a28;z-index:1}
+.rk{left:3px;top:2px}.fl{right:3px;bottom:2px}
+#stg{width:var(--w);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#stg span{min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--card);box-shadow:inset 0 0 0 2px var(--ac)}
+#stg .cur{background:var(--ac);color:var(--bt)}
+#stg .ok{background:var(--sun);box-shadow:none}
+#stg b{margin-left:auto}
+.lb{display:block;margin:5px 0;font:inherit;font-weight:700;border:0;border-radius:12px;padding:6px 12px;background:var(--ac);color:var(--bt);cursor:pointer;text-align:left}
+.bar{display:flex;gap:8px;width:var(--w);flex-wrap:wrap}
+.bar button,.bar select{font:inherit;font-weight:700;border:0;border-radius:14px;padding:9px 14px;background:var(--ac);color:var(--bt);cursor:pointer}
+.bar select{background:var(--card);color:var(--fg);box-shadow:inset 0 0 0 2px var(--ac)}
+.bar button:focus-visible,.bar select:focus-visible{outline:3px solid var(--hib);outline-offset:2px}
+</style></head><body>
+<h1>Ajedrez con Gimi</h1>
+<div id="stg"></div>
+<div id="say" aria-live="polite"><div class="av">🤸‍♀️</div><div id="tx"></div></div>
+<div id="bd"></div>
+<div class="bar">
+<button id="md"></button><button id="pb">Mate en 1</button><button id="cl"></button><button id="ml">Mates básicos</button><button id="nw">Nueva partida</button><button id="hn">Pista</button><button id="un">Deshacer</button>
+
+</div>
+<script>
+const $=s=>document.querySelector(s),NM={P:'peón',N:'caballo',B:'alfil',R:'torre',Q:'reina',K:'rey'},GL={P:'♟',N:'♞',B:'♝',R:'♜',Q:'♛',K:'♚'},V={P:100,N:320,B:330,R:500,Q:900,K:0};
+const HOW={P:'Avanza una casilla (dos la primera vez) y captura en diagonal.',N:'Salta en forma de L y puede pasar por encima de otras piezas.',B:'Se mueve en diagonal, tan lejos como quiera.',R:'Se mueve en línea recta: arriba, abajo o a los lados.',Q:'Combina torre y alfil: ¡es la pieza más poderosa!',K:'Se mueve una casilla en cualquier dirección. ¡Hay que protegerlo!'};
+const TIPS=['Principio clásico (Capablanca): controla el centro (d4, e4, d5, e5) con peones y piezas.','Principio clásico (Capablanca): saca caballos y alfiles antes de mover la reina.','Principio clásico (Capablanca): enroca pronto para proteger a tu rey.','Tip: antes de mover, mira qué piezas rivales te atacan.','Tip: cada pieza debe estar protegida por otra.','Tip: al principio, no muevas la misma pieza muchas veces.'];
+const D={N:[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],B:[[-1,-1],[-1,1],[1,-1],[1,1]],R:[[-1,0],[1,0],[0,-1],[0,1]]};D.Q=D.B.concat(D.R);D.K=D.Q;
+const sq=(r,c)=>'abcdefgh'[c]+(8-r),up=s=>s[0].toUpperCase()+s.slice(1);
+function fresh(){const k='RNBQKBNR',e=()=>Array(8).fill(null);return{b:[[...k].map(x=>'b'+x),Array(8).fill('bP'),e(),e(),e(),e(),Array(8).fill('wP'),[...k].map(x=>'w'+x)],cr:{wK:1,wQ:1,bK:1,bQ:1},ep:null,turn:'w'}}
+function attacked(b,r,c,by){const d=by=='w'?1:-1;
+for(const dc of[-1,1])if(b[r+d]?.[c+dc]==by+'P')return 1;
+for(const[dr,dc]of D.N)if(b[r+dr]?.[c+dc]==by+'N')return 1;
+for(const[dr,dc]of D.K)if(b[r+dr]?.[c+dc]==by+'K')return 1;
+for(const[g,a]of[[D.B,'B'],[D.R,'R']])for(const[dr,dc]of g){let y=r+dr,x=c+dc;
+while(y>=0&&y<8&&x>=0&&x<8){const q=b[y][x];if(q){if(q[0]==by&&(q[1]==a||q[1]=='Q'))return 1;break}y+=dr;x+=dc}}
+return 0}
+function gen(s,col){const b=s.b,m=[],E=col=='w'?'b':'w',home=col=='w'?7:0;
+const push=(r,c,r2,c2,o)=>m.push(Object.assign({f:[r,c],t:[r2,c2],p:b[r][c],x:b[r2][c2]},o));
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p||p[0]!=col)continue;const t=p[1];
+if(t=='P'){const d=col=='w'?-1:1,pr=col=='w'?0:7,r2=r+d;
+if(!b[r2][c]){push(r,c,r2,c,{pr:r2==pr});if(r==(col=='w'?6:1)&&!b[r+2*d][c])push(r,c,r+2*d,c)}
+for(const dc of[-1,1]){const c2=c+dc;if(c2<0||c2>7)continue;const q=b[r2][c2];
+if(q&&q[0]==E)push(r,c,r2,c2,{pr:r2==pr});
+else if(!q&&s.ep&&s.ep[0]==r2&&s.ep[1]==c2)push(r,c,r2,c2,{ep:1,x:E+'P'})}}
+else{const sl=t=='B'||t=='R'||t=='Q';
+for(const[dr,dc]of D[t]){let y=r+dr,x=c+dc;
+while(y>=0&&y<8&&x>=0&&x<8){const q=b[y][x];if(!q||q[0]==E)push(r,c,y,x);if(q||!sl)break;y+=dr;x+=dc}}
+if(t=='K'&&r==home&&c==4&&!attacked(b,r,4,E)){
+if(s.cr[col+'K']&&!b[r][5]&&!b[r][6]&&!attacked(b,r,5,E))push(r,4,r,6,{cs:'k'});
+if(s.cr[col+'Q']&&!b[r][1]&&!b[r][2]&&!b[r][3]&&!attacked(b,r,3,E))push(r,4,r,2,{cs:'q'})}}}
+return m}
+function mk(s,mv){const b=s.b.map(r=>r.slice()),[r,c]=mv.f,[r2,c2]=mv.t,col=mv.p[0];
+b[r2][c2]=mv.pr?col+'Q':mv.p;b[r][c]=null;
+if(mv.ep)b[r][c2]=null;
+if(mv.cs=='k'){b[r][5]=b[r][7];b[r][7]=null}
+if(mv.cs=='q'){b[r][3]=b[r][0];b[r][0]=null}
+const cr={...s.cr};if(mv.p[1]=='K')cr[col+'K']=cr[col+'Q']=0;
+for(const[a,e,k]of[[7,0,'wQ'],[7,7,'wK'],[0,0,'bQ'],[0,7,'bK']])if(r==a&&c==e||r2==a&&c2==e)cr[k]=0;
+return{b,cr,ep:mv.p[1]=='P'&&Math.abs(r2-r)==2?[(r+r2)/2,c]:null,turn:col=='w'?'b':'w'}}
+function kp(b,col){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]==col+'K')return[r,c]}
+function inChk(s,col){const[r,c]=kp(s.b,col);return attacked(s.b,r,c,col=='w'?'b':'w')}
+const legal=s=>gen(s,s.turn).filter(m=>!inChk(mk(s,m),s.turn));
+function ev(b){let s=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;let v=V[p[1]];
+v+=(3.5-Math.max(Math.abs(r-3.5),Math.abs(c-3.5)))*(p[1]=='P'||p[1]=='N'?8:3);
+if(p[1]=='P')v+=(p[0]=='w'?6-r:r-1)*5;s+=p[0]=='w'?v:-v}return s}
+function sr(s,d,a,b){if(!d)return les>=0?lev(s.b):ev(s.b);const L=legal(s);
+if(!L.length)return inChk(s,s.turn)?(s.turn=='w'?-1e5-d:1e5+d):0;
+L.sort((x,y)=>(y.x?V[y.x[1]]:0)-(x.x?V[x.x[1]]:0));
+let best=s.turn=='w'?-1e9:1e9;
+for(const m of L){const v=sr(mk(s,m),d-1,a,b);
+if(s.turn=='w'){best=Math.max(best,v);a=Math.max(a,v)}else{best=Math.min(best,v);b=Math.min(b,v)}
+if(b<=a)break}
+return best}
+function pick(s,dep,nz){const sg=s.turn=='w'?-1:1;let best=null,bv=1e9;
+for(const m of legal(s)){const v=sg*sr(mk(s,m),dep-1,-1e9,1e9)+Math.random()*nz;if(v<bv){bv=v;best=m}}return best}
+
+const BOOK=['e2e4','e7e5','g1f3','b8c6','f1b5','a7a6','b5a4','g8f6','e1g1','f8e7','f1e1','b7b5','a4b3','d7d6','c2c3','e8g8'];
+const BW={1:'Responde en el centro: ocupa e5 y abre camino a tus piezas.',3:'Saca el caballo y protege el peón de e5.',5:'Le pregunta al alfil blanco si se queda o se retira.',7:'Desarrolla el otro caballo y ataca el peón de e4.',9:'Desarrolla el alfil y prepara el enroque.',11:'Gana espacio y obliga al alfil a decidir.',13:'Protege el peón de e5 y abre camino a tu alfil.',15:'Enroca: tu rey se pone a salvo.',0:'¡La jugada de apertura más popular! Abre camino a tu alfil y a tu reina y controla el centro.',2:'Saca el caballo hacia el centro y ataca el peón negro de e5.',4:'Es la Ruy López: el alfil presiona al caballo que protege el peón de e5.',6:'Retira el alfil sin perder la presión, para que no lo capturen.',8:'Enroca: tu rey se pone a salvo y la torre se activa.',10:'La torre se coloca en la columna e para apoyar el peón de e4.',12:'El alfil se retira a una diagonal segura y apunta hacia el rey rival.',14:'Prepara d4 para tomar más espacio en el centro.'};
+function bookNext(){const k=mv.length;if(les>=0||k>=BOOK.length||!mv.every((x,i)=>x==BOOK[i]))return null;const m=legal(S).find(m=>sq(...m.f)+sq(...m.t)==BOOK[k]);return m?Object.assign(m,{bk:BW[k]||null}):null}
+const sg=()=>bookNext()||pick(S,les>=0?3:2,0);
+let S=fresh(),les=-1,mv=[],hist=[],last=null,sel=null,tg=[],hint=null,busy=0,over=0,ti=0;
+const bd=$('#bd'),Q=[];
+for(let i=0;i<64;i++){const e=document.createElement('button');e.onclick=()=>me()=='b'?tap(7-(i>>3),7-(i&7)):tap(i>>3,i&7);bd.appendChild(e);Q.push(e)}
+function say(h,w){$('#tx').innerHTML=h;$('#say').classList.toggle('warn',!!w)}
+const is=(a,r,c)=>a&&a[0]==r&&a[1]==c;
+function render(){const ck=inChk(S,S.turn)?kp(S.b,S.turn):null;
+Q.forEach((e,i)=>{const f=me()=='b',r=f?7-(i>>3):i>>3,c=f?7-(i&7):i&7,p=S.b[r][c],t=tg.find(m=>is(m.t,r,c));
+e.className='sq '+((r+c)%2?'dk':'lt')+(is(sel,r,c)?' sel':'')+(last&&(is(last.f,r,c)||is(last.t,r,c))?' last':'')+(t?' tg'+(p?' hx':''):'')+(is(ck,r,c)?' chk':'')+(hint&&(is(hint.f,r,c)||is(hint.t,r,c))?' hint':'');
+e.innerHTML=(p?`<span class="pc ${p[0]}">${GL[p[1]]}\uFE0E</span>`:'')+((i&7)==0?`<small class="rk">${8-r}</small>`:'')+((i>>3)==7?`<small class="fl">${'abcdefgh'[c]}</small>`:'');
+e.setAttribute('aria-label',sq(r,c)+(p?', '+NM[p[1]]+(p[0]=='w'?' blanco':' negro'):''))})}
+function tap(r,c){if(busy||over)return;const m=tg.find(m=>is(m.t,r,c));if(m)return play(m);
+const p=S.b[r][c];
+if(p&&p[0]==me()){sel=[r,c];if(!prac&&les<0)hint=null;tg=legal(S).filter(m=>is(m.f,r,c));say(`<b>${up(NM[p[1]])}.</b> ${HOW[p[1]]}`+(tg.length?'':' Ahora no tiene movimientos.')+((prac||les>=0)&&hint&&hint.p?'<br>'+sugg(hint):''))}
+else{sel=null;tg=[]}
+render()}
+function end(){if(legal(S).length)return 0;over=1;
+if(inChk(S,S.turn))say(S.turn!=me()?win():'<b>Jaque mate.</b> Gimi ganó esta vez. ¡Prueba otra partida!');
+else say('<b>Tablas por rey ahogado.</b> El rey no está en jaque, pero no hay movimientos legales.');
+render();return 1}
+function play(m){if(pz>=0)return pzPlay(m);hist.push({S,last});mv.push(sq(...m.f)+sq(...m.t));S=mk(S,m);last=m;sel=null;tg=[];hint=null;render();
+if(end())return;busy=1;say('Gimi está pensando… 🤔');setTimeout(ai,2000)}
+function ai(){const m=bookNext()||(les>=0?pick(S,2,0):prac?pick(S,2,400):pick(S,ST[stage].d,ST[stage].z));
+S=mk(S,m);mv.push(sq(...m.f)+sq(...m.t));last=m;busy=0;
+let t=`Moví mi ${NM[m.p[1]]} a <b>${sq(...m.t)}</b>`+(m.cs?' (enroqué)':'')+(m.x?`, capturando tu ${NM[m.x[1]]}`:'')+'. ',w=0,dg=null;
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=S.b[r][c];
+if(p&&p[0]==me()&&p[1]!='K'&&attacked(S.b,r,c,opp(me()))&&(!attacked(S.b,r,c,me())||p[1]=='Q')&&(!dg||V[p[1]]>V[dg[2][1]]))dg=[r,c,p]}
+if(inChk(S,me())){t+='<b>¡Jaque!</b> Tu rey está atacado: muévelo, bloquea o captura a la pieza que lo ataca.';w=1}
+else if(m.x){t+='Antes de mover, pregúntate: ¿esta casilla está atacada?';w=1}
+else if(dg){t+=`⚠️ Cuidado: tu ${NM[dg[2][1]]} en <b>${sq(dg[0],dg[1])}</b> está en peligro. Muévela o protégela.`;w=1}
+else t+=TIPS[ti++%TIPS.length];
+hint=!inChk(S,me())&&dg&&!m.x?{f:dg,t:dg}:null;
+if((prac||les>=0)&&legal(S).length){const g=sg();hint=g;t=t.slice(0,t.indexOf('. ')+2)+(inChk(S,me())?'<b>¡Jaque!</b> ':w&&dg&&!m.x?`⚠️ Tu ${NM[dg[2][1]]} está en peligro. `:'')+(les<0&&mv.length==BOOK.length?'🎉 ¡Completaste la apertura Ruy López! ':'')+sugg(g)}
+render();if(end())return;say(t,w)}
+function why(m){if(m.bk)return m.bk;const n=NM[m.p[1]],ns=mk(S,m);
+if(inChk(ns,opp(m.p[0])))return legal(ns).length?'Da jaque al rey rival.':'¡Es jaque mate!';
+if(les>=0)return'Encierra al rey rival: le quita casillas de escape y lo empuja hacia el borde.';
+if(m.cs)return'Enroca: pone a salvo a tu rey y activa la torre.';
+if(m.pr)return'Tu peón llega al final y se convierte en reina.';
+if(m.x)return`Captura su ${NM[m.x[1]]}.`;
+if(attacked(S.b,m.f[0],m.f[1],opp(m.p[0])))return`Pone a salvo tu ${n}, que estaba bajo ataque.`;
+if(m.t[0]>2&&m.t[0]<5&&m.t[1]>2&&m.t[1]<5)return'Controla el centro del tablero.';
+if(m.p[1]=='N'||m.p[1]=='B')return'Saca una pieza al juego: ¡desarrollar es clave!';
+return`Mejora la posición de tu ${n}.`}
+$('#hn').onclick=()=>{if(busy||over)return;if(pz>=0)return pzHint();const m=sg();hint=m;sel=null;tg=[];render();say(`Pista: mueve tu ${NM[m.p[1]]} de <b>${sq(...m.f)}</b> a <b>${sq(...m.t)}</b>. ${why(m)}`)};
+$('#un').onclick=()=>{if(busy||over||!hist.length)return;({S,last}=hist.pop());mv.length=Math.max(0,mv.length-2);sel=null;tg=[];hint=null;over=0;if(prac||les>=0)adv('Listo, volvimos atrás.');else{render();say('Listo, volvimos atrás. ¡Prueba otra jugada!')}};
+$('#nw').onclick=()=>{if(busy)return;if(pz>=0)return puzzle(pz);S=les>=0?lpos(les):fresh();hist=[];mv=[];last=null;sel=null;tg=[];hint=null;over=0;render();intro()};
+const ST=[{n:'Calentamiento',d:2,z:400},{n:'Piso',d:2,z:200},{n:'Barra de equilibrio',d:2,z:60},{n:'Paralelas',d:2,z:20},{n:'Salto',d:3,z:60},{n:'Podio',d:3,z:0}];
+let stage=0;try{stage=Math.min(5,Math.max(0,+localStorage.getItem('coqui-etapa')||0))}catch(e){}
+function chips(){$('#stg').innerHTML=ST.map((s,i)=>`<span class="${i<stage?'ok':i==stage?'cur':''}">${i<stage?'⭐':i+1}</span>`).join('')+`<b>${prac?'Práctica':ST[stage].n}</b>`}
+function setStage(n){stage=n;try{localStorage.setItem('coqui-etapa',n)}catch(e){}chips()}
+function win(){if(les>=0)return'<b>¡Jaque mate!</b> 🎉 ¡Lo lograste! Toca Mates básicos para practicar otro, o Nueva partida para repetirlo.';if(prac)return'<b>¡Jaque mate!</b> 🎉 ¡Muy bien, ganaste la práctica! Cambia a Modo: Juego para subir de etapa.';const n=ST[stage].n;
+if(stage<5){setStage(stage+1);return`<b>¡Jaque mate!</b> 🎉 ¡Ganaste la etapa <b>${n}</b>! Pasas a <b>${ST[stage].n}</b> 🤸‍♀️. Toca Nueva partida.`}
+return'<b>¡Jaque mate!</b> 🏆 ¡Eres campeona del Podio! Completaste todas las etapas.'}
+const LS=[
+{n:'Dos torres y rey (mate de la escalera)',p:'wKh1 wRa2 wRb3 bKe5',t:'Pon las torres en filas seguidas: una corta el paso al rey rival y la otra da jaque, empujándolo una fila. Alterna como subiendo una escalera. Si el rey ataca una torre, llévala al otro extremo del tablero en su misma fila.'},
+{n:'Dama y rey contra rey',p:'wKa1 wQd2 bKe5',t:'Pon la dama a un salto de caballo del rey rival: le quita casillas sin dar jaque. Repítelo hasta llevarlo al borde. Luego acerca tu rey y da mate con la dama pegada al rey rival, protegida por el tuyo. ¡Cuidado con el ahogado! Si el rey rival no tiene movimientos y no está en jaque, son tablas.'},
+{n:'Torre y rey contra rey',p:'wKe2 wRa1 bKe5',t:'La torre hace una caja que encierra al rey rival: achícala poco a poco. Con el rey rival en el borde, pon tu rey frente al suyo con una casilla en medio (oposición) y da mate con la torre en esa fila o columna.'},
+{n:'Dos alfiles y rey contra rey',p:'wKe1 wBc3 wBd3 bKd6',t:'Pon los alfiles en diagonales seguidas para formar una barrera. Con tu rey, empuja al rey rival al borde y luego a una esquina. Para el mate, un alfil controla una diagonal y el otro da el jaque final.'},
+{n:'Alfil, caballo y rey contra rey',p:'wKe3 wBc1 wNf3 bKe6',t:'Es el mate básico más difícil. Hay que llevar al rey rival a la esquina del color de tu alfil. El rey, el alfil y el caballo forman una red: el caballo cuida las casillas de color contrario. Al final el caballo quita la casilla de escape y el alfil da el mate. Philidor describió la «maniobra en W» del caballo (1749) y Delétang sus «triángulos» (1923).'}];
+function lpos(i){const b=Array.from({length:8},()=>Array(8).fill(null));LS[i].p.split(' ').forEach(x=>{b[8-x[3]][x.charCodeAt(2)-97]=x.slice(0,2)});return{b,cr:{wK:0,wQ:0,bK:0,bQ:0},ep:null,turn:'w'}}
+function lev(b){let s=0,wk,bk,bp=-1,hn=0;
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;
+if(p=='wK')wk=[r,c];else if(p=='bK')bk=[r,c];else{s+=p[0]=='w'?V[p[1]]:-V[p[1]];if(p=='wB')bp=(r+c)%2;if(p=='wN')hn=1}}
+s+=Math.max(Math.abs(bk[0]-3.5),Math.abs(bk[1]-3.5))*60-Math.max(Math.abs(wk[0]-bk[0]),Math.abs(wk[1]-bk[1]))*15;
+if(bp>=0&&hn){let d=9;for(const[r,c]of[[0,0],[7,7],[0,7],[7,0]])if((r+c)%2==bp)d=Math.min(d,Math.max(Math.abs(bk[0]-r),Math.abs(bk[1]-c)));s-=d*40}
+return s}
+function lesson(i){if(busy)return;pz=-1;les=i;S=lpos(i);hist=[];mv=[];last=null;sel=null;tg=[];over=0;lintro()}
+const SRC=['Pandolfini (Pandolfini’s Endgame Course, «Rook and Rook») y Reuben Fine (Basic Chess Endings, «The Elementary Mates»).','Capablanca (Chess Fundamentals, «Some Simple Mates»), Pandolfini y Reuben Fine.','Capablanca (Chess Fundamentals: mates simples y «The Opposition»), Pandolfini y Reuben Fine.','Capablanca (Chess Fundamentals), Pandolfini y Jesús de la Villa (100 Basic Endgames).','Capablanca (Chess Fundamentals, «How to Mate with Knight and Bishop»), Philidor (1749), Delétang (1923) y Reuben Fine.'];
+function lintro(){$('#md').textContent='Volver a jugar';$('#stg').innerHTML=`<b>${LS[les].n}</b>`;adv(`<b>${LS[les].n}</b><br>${LS[les].t}<br><small>Basado en: ${SRC[les]}</small>`)}
+$('#ml').onclick=()=>{if(busy)return;say('<b>Mates básicos</b>: elige uno para practicar.'+LS.map((l,i)=>`<button class="lb" onclick="lesson(${i})">${l.n}</button>`).join('')+'<small>Basado en Capablanca, Fine y otros maestros. Tablas por material insuficiente: rey solo, rey y alfil, rey y caballo, o rey y dos caballos contra rey.</small>')};
+const PZ=[
+{n:'Mate del pasillo',p:'wKg1 wPf2 wPg2 wPh2 wRe1 bKg8 bPf7 bPg7 bPh7',d:'El rey negro queda encerrado por sus propios peones en la última fila, y la torre da jaque.'},
+{n:'Dama y rey',p:'wKg6 wQd1 bKg8',d:'Tu rey le quita las casillas de escape y la dama da el jaque protegida por él.'},
+{n:'Mate asfixiado',p:'wKg1 wNe5 bKh8 bRg8 bPg7 bPh7',d:'El rey negro queda encerrado por sus propias piezas y el caballo da jaque. El famoso «legado de Philidor» termina con este mate.'},
+{n:'Torre en la última fila',p:'wKe6 wRa1 bKe8',d:'Tu rey cierra las casillas de escape y la torre da el jaque en la última fila.'},
+{n:'Dama apoyada por el alfil',p:'wKg1 wBb1 wQh5 bKg8 bRf8 bPf7 bPg7 bPh7',d:'El alfil apoya a la dama en h7, así que el rey no puede capturarla.'},
+{n:'Mate árabe',p:'wKg1 wNf6 wRa7 bKh8',d:'La torre da jaque apoyada por el caballo, que además cierra la casilla g8.'},
+{n:'Dos torres',p:'wKe2 wRa7 wRb1 bKg8',d:'Una torre corta la fila 7 y la otra da el mate en la última fila.'},
+{n:'Mate del pastor',p:'wKe1 wBd5 wQh5 bKe8 bQd8 bPf7',d:'La dama captura en f7 apoyada por el alfil, y el rey no tiene escape.'}];
+const mkpos=p=>{const b=Array.from({length:8},()=>Array(8).fill(null));p.split(' ').forEach(x=>{b[8-x[3]][x.charCodeAt(2)-97]=x.slice(0,2)});return{b,cr:{wK:0,wQ:0,bK:0,bQ:0},ep:null,turn:'w'}};
+const isMate=(s,m)=>{const t=mk(s,m);return !legal(t).length&&inChk(t,'b')};
+function puzzle(i){if(busy)return;pz=i;les=-1;S=mkpos(PZ[i].p);hist=[];mv=[];last=null;sel=null;tg=[];hint=null;over=0;ph=0;render();
+$('#md').textContent='Volver a jugar';$('#stg').innerHTML=`<b>Mate en 1 · ${i+1}/${PZ.length}</b>`;
+say('Juegan las blancas. Da <b>jaque mate en una jugada</b>. Observa dónde está el rey negro y qué casillas tiene libres. ¿Qué pieza mueves?')}
+function pzPlay(m){sel=null;tg=[];hint=null;
+if(isMate(S,m)){const nx=(pz+1)%PZ.length;try{localStorage.setItem('coqui-mate1',nx)}catch(e){}pzi=nx;S=mk(S,m);last=m;over=1;render();
+say(`<b>¡Jaque mate!</b> 🎉 ¡Lo encontraste! <b>${PZ[pz].n}</b>: ${PZ[pz].d}<button class="lb" onclick="puzzle(${nx})">${nx?'Siguiente problema':'Empezar de nuevo'}</button>`)}
+else{render();say('Esa jugada no da mate. 🤔 Observa otra vez: ¿a qué casillas puede escapar el rey negro? ¡Inténtalo de nuevo!',1)}}
+function pzHint(){const m=legal(S).find(m=>isMate(S,m));
+if(!ph){ph=1;hint={f:m.f,t:m.f};render();say(`Pista: mira tu <b>${NM[m.p[1]]}</b>. ¿A dónde puede ir para dar mate?`)}
+else{hint=m;render();say(`Pista: mueve tu ${NM[m.p[1]]} de <b>${sq(...m.f)}</b> a <b>${sq(...m.t)}</b>.`)}}
+$('#pb').onclick=()=>{if(busy)return;puzzle(pz>=0?pz:pzi)};
+let pz=-1,ph=0,pzi=0;try{pzi=+localStorage.getItem('coqui-mate1')||0}catch(e){}
+let pc='w';try{pc=localStorage.getItem('coqui-color')=='b'?'b':'w'}catch(e){}
+const me=()=>les>=0||pz>=0?'w':pc,opp=c=>c=='w'?'b':'w';
+let prac=1;try{prac=localStorage.getItem('coqui-prac')=='0'?0:1}catch(e){}
+const sugg=g=>`Te sugiero mover tu <b>${NM[g.p[1]]}</b> de <b>${sq(...g.f)}</b> a <b>${sq(...g.t)}</b>. ${why(g)}`;
+function adv(pre){hint=sg();render();say(pre+'<br>'+sugg(hint))}
+function intro(){if(les>=0){lintro();return}$('#md').textContent=prac?'Modo: Práctica':'Modo: Juego';$('#cl').textContent='Juegas: '+(pc=='w'?'Blancas':'Negras');chips();const t=`¡Hola, Anaya! Soy Gimi, tu entrenadora. <b>${prac?'Modo práctica':'Etapa '+(stage+1)+': '+ST[stage].n}</b>. `+(prac?'Yo te sugiero cada jugada y te explico por qué. Empezamos con la Ruy López, una de las aperturas más usadas por los profesionales; lleva el nombre de Ruy López de Segura, maestro español del siglo XVI, y Capablanca incluye una partida con ella en su libro Chess Fundamentals.':'Gana la partida para avanzar.')+' Toca una pieza para ver cómo se mueve.';if(me()=='b'){say(t+' Gimi empieza moviendo las blancas.');busy=1;setTimeout(ai,2000)}else if(prac)adv(t);else say(t)}
+$('#cl').onclick=()=>{if(busy)return;pc=pc=='w'?'b':'w';try{localStorage.setItem('coqui-color',pc)}catch(e){}les=-1;pz=-1;$('#nw').onclick()};
+$('#md').onclick=()=>{if(busy)return;les=-1;pz=-1;prac=!prac;try{localStorage.setItem('coqui-prac',prac?1:0)}catch(e){}$('#nw').onclick()};
+render();intro();
+</script></body></html>
