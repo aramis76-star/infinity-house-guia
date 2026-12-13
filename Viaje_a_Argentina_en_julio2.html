@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fafc">
+<title>Viaje a Argentina en julio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          sans: ['"Inter"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root {
+    --city-accent: #6366f1;
+    --city-soft: rgba(99, 102, 241, 0.10);
+    --city-border: rgba(99, 102, 241, 0.25);
+  }
+  .dark {
+    --city-soft: rgba(99, 102, 241, 0.16);
+    --city-border: rgba(99, 102, 241, 0.35);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  h1, h2, h3, .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  /* Ocultar barra de desplazamiento horizontal en navegación de píldoras */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-view {
+    animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .city-card-accent {
+    border-top: 3px solid var(--city-accent);
+  }
+  .city-card-accent:hover {
+    box-shadow: 0 12px 30px -8px var(--city-soft), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  }
+  .city-badge {
+    background-color: var(--city-soft);
+    color: var(--city-accent);
+    border: 1px solid var(--city-border);
+  }
+  .city-btn {
+    background-color: var(--city-accent);
+    color: #ffffff;
+  }
+  .city-btn:hover {
+    filter: brightness(1.08);
+  }
+  .city-left-bar {
+    border-left: 4px solid var(--city-accent);
+  }
+</style>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-[#0b1120] dark:text-[#f1f5f9] antialiased selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-300 transition-colors duration-200">
+
+<!-- Barra de navegación superior fija con efecto glassmorphic -->
+<header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#f8fafc]/85 dark:bg-[#0b1120]/85 backdrop-blur-md">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-14 gap-3">
+      <a href="#inicio" class="flex items-center gap-2.5 text-slate-900 dark:text-white font-display font-bold text-base sm:text-lg tracking-tight shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-teal-500 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        </span>
+        <span>Argentina <span class="text-slate-400 dark:text-slate-500 font-semibold">Julio</span></span>
+      </a>
+
+      <!-- Selector de tema (Claro / Oscuro / Sistema) -->
+      <div class="flex items-center gap-1.5 bg-slate-200/70 dark:bg-slate-800/80 p-1 rounded-full border border-slate-200 dark:border-slate-700/70 shrink-0" role="group" aria-label="Selector de tema">
+        <button type="button" data-theme-btn="light" onclick="setTheme('light')" title="Modo claro" class="theme-btn p-1.5 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button type="button" data-theme-btn="system" onclick="setTheme('system')" title="Tema del sistema" class="theme-btn p-1.5 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        </button>
+        <button type="button" data-theme-btn="dark" onclick="setTheme('dark')" title="Modo oscuro" class="theme-btn p-1.5 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Píldoras de navegación rápida -->
+    <nav id="top-nav" aria-label="Navegación de paradas" class="flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium"></nav>
+  </div>
+</header>
+
+<!-- Contenedor principal -->
+<main id="app" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 focus:outline-none"></main>
+
+<!-- Pie de página discreto -->
+<footer class="border-t border-slate-200/70 dark:border-slate-800/70 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+  Guía de itinerario · Viaje a Argentina en julio (5 – 18 de julio)
+</footer>
+
+<script>
+// Sistema de acentos refinados por destino
+var ACCENTS = {
+  bsas:      { hex: "#6366f1", lightHex: "#4f46e5", darkHex: "#818cf8", softLight: "rgba(99, 102, 241, 0.10)", softDark: "rgba(129, 140, 248, 0.16)", borderLight: "rgba(99, 102, 241, 0.25)", borderDark: "rgba(129, 140, 248, 0.32)", label: "Inicio" },
+  bariloche: { hex: "#0284c7", lightHex: "#0369a1", darkHex: "#38bdf8", softLight: "rgba(2, 132, 199, 0.10)",  softDark: "rgba(56, 189, 248, 0.16)",  borderLight: "rgba(2, 132, 199, 0.25)",  borderDark: "rgba(56, 189, 248, 0.32)",  label: "Bariloche" },
+  calafate:  { hex: "#0d9488", lightHex: "#0f766e", darkHex: "#2dd4bf", softLight: "rgba(13, 148, 136, 0.10)", softDark: "rgba(45, 212, 191, 0.16)", borderLight: "rgba(13, 148, 136, 0.25)", borderDark: "rgba(45, 212, 191, 0.32)", label: "El Calafate" },
+  ushuaia:   { hex: "#e11d48", lightHex: "#be123c", darkHex: "#fb7185", softLight: "rgba(225, 29, 72, 0.10)",  softDark: "rgba(251, 113, 133, 0.16)", borderLight: "rgba(225, 29, 72, 0.25)",  borderDark: "rgba(251, 113, 133, 0.32)", label: "Ushuaia" },
+  regreso:   { hex: "#d97706", lightHex: "#b45309", darkHex: "#fbbf24", softLight: "rgba(217, 119, 6, 0.10)",  softDark: "rgba(251, 191, 36, 0.16)",  borderLight: "rgba(217, 119, 6, 0.25)",  borderDark: "rgba(251, 191, 36, 0.32)",  label: "Regreso" }
+};
+
+function isDarkActive() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function accentStyle(id) {
+  var a = ACCENTS[id] || ACCENTS.bsas;
+  var dark = isDarkActive();
+  var textCol = dark ? a.darkHex : a.lightHex;
+  var softCol = dark ? a.softDark : a.softLight;
+  var bordCol = dark ? a.borderDark : a.borderLight;
+  return "--city-accent:" + a.hex + ";--city-text:" + textCol + ";--city-soft:" + softCol + ";--city-border:" + bordCol + ";";
+}
+
+// Datos originales preservados íntegramente
+var HILTON = {
+  n: "Hilton Buenos Aires",
+  a: "Macacha Güemes 351, Puerto Madero",
+  q: "Hilton Buenos Aires, Macacha Güemes 351, Buenos Aires"
+};
+
+var HOTELS = {
+  bsas: HILTON,
+  bariloche: {
+    n: "Airbnb San Carlos de Bariloche",
+    a: "Ruta 82, Arelauquen Golf, Lote A2-2, San Carlos de Bariloche, Río Negro R8400",
+    q: "Ruta 82 Arelauquen Golf Lote A2 -2, San Carlos de Bariloche, Río Negro R8400, Argentina",
+    link: "https://www.airbnb.es/rooms/1533375925478207148"
+  },
+  calafate: {
+    n: "Mirador del Lago Hotel",
+    a: "Av. del Libertador 2047",
+    q: "Mirador del Lago Hotel, Av. del Libertador 2047, El Calafate, Argentina"
+  },
+  ushuaia: {
+    n: "Arakur Ushuaia Resort &amp; Spa",
+    a: "Cerro Alarkén 1",
+    q: "Arakur Ushuaia Resort & Spa, Cerro Alarkén 1, Ushuaia, Argentina"
+  },
+  regreso: HILTON
+};
+
+var BASE = "https://www.google.com/maps/search/?api=1&query=";
+
+var CITIES = [
+  {
+    id: "bsas",
+    name: "Buenos Aires",
+    when: "6–8 julio",
+    nights: "2 noches",
+    tease: "Centro, San Telmo, Recoleta y Palermo, con las mejores parrillas.",
+    intro: "Con dos noches conviene dividir la ciudad: centro y San Telmo un día, Recoleta y Palermo el otro.",
+    visit: [
+      ["Plaza de Mayo y Casa Rosada", "Centro histórico, con la Catedral Metropolitana.", "Plaza de Mayo, Buenos Aires, Argentina"],
+      ["San Telmo", "Calles empedradas y anticuarios. La feria es los domingos, así que no cae del 6 al 8.", "San Telmo, Buenos Aires, Argentina"],
+      ["Cementerio de la Recoleta", "Clásico de la ciudad. Confirma horarios.", "Cementerio de la Recoleta, Buenos Aires"],
+      ["Palermo Soho", "Parques, cafés y tiendas.", "Palermo Soho, Buenos Aires, Argentina"],
+      ["Teatro Colón", "Confirma horarios de visita guiada.", "Teatro Colón, Buenos Aires"],
+      ["El Ateneo Grand Splendid", "Librería en un antiguo teatro.", "El Ateneo Grand Splendid, Buenos Aires"]
+    ],
+    eat: [
+      ["Don Julio", "Parrilla, 1 estrella Michelin. Reservar unas 2 semanas antes.", "Guatemala 4691, Palermo", "Don Julio, Guatemala 4691, Palermo, Buenos Aires"],
+      ["La Cabrera", "Parrilla de cortes generosos.", "José A. Cabrera 5127, Palermo", "La Cabrera, José A. Cabrera 5127, Buenos Aires"],
+      ["Lo de Jesús", "Bife de chorizo y choripán.", "Defensa 855, San Telmo", "Lo de Jesús, Defensa 855, Buenos Aires"],
+      ["Antigua Tasca de Cuchilleros", "Parrilla en casona de adobe del siglo XVIII.", "San Telmo", "Antigua Tasca de Cuchilleros, San Telmo, Buenos Aires"],
+      ["El Litoral", "Sándwich de bondiola. Verifica la sucursal más cercana.", "Buenos Aires", "El Litoral parrilla, Buenos Aires"]
+    ]
+  },
+  {
+    id: "bariloche",
+    name: "Bariloche",
+    when: "8–12 julio",
+    nights: "4 noches",
+    tease: "Cerro Catedral, Circuito Chico y chocolate caliente.",
+    intro: "Julio es temporada alta de nieve. Cerro Catedral ocupa uno o dos días y el resto va para paseos y chocolate.",
+    visit: [
+      ["Cerro Catedral", "Más de 110 km de pistas. Se puede subir en aerosilla sin esquiar.", "Cerro Catedral, Bariloche, Argentina"],
+      ["Cerro Otto", "Teleférico y confitería giratoria con vista al lago.", "Cerro Otto, Bariloche, Argentina"],
+      ["Circuito Chico", "Locales y fábricas con menú gastronómico.", "Circuito Chico, Bariloche, Argentina"],
+      ["Colonia Suiza", "Parada gastronómica del Circuito Chico.", "Colonia Suiza, Bariloche, Argentina"],
+      ["Bosque de los Arrayanes", "Paseo en barco en invierno.", "Parque Nacional Los Arrayanes, Villa La Angostura, Argentina"]
+    ],
+    eat: [
+      ["Berlina", "Cervecería y pizzas en la base del Catedral.", "Villa Catedral", "Berlina Cerro Catedral, Bariloche"],
+      ["Temple", "Bar y cocina after ski en la base del Catedral.", "Villa Catedral", "Temple Cerro Catedral, Bariloche"],
+      ["Refugio Patagonia", "Cervecería con vistas. Sendero de unos 2 km desde Bahía López.", "Bahía López", "Refugio Patagonia, Bahía López, Bariloche"],
+      ["Tante Frida", "Chocolates y merienda. Probar el submarino caliente.", "Centro", "Tante Frida, Bariloche, Argentina"],
+      ["Rapa Nui", "Confitería y helados.", "Centro y Cerro Catedral", "Rapa Nui, Bariloche, Argentina"]
+    ],
+    warn: "Ruta de los Siete Lagos: une San Martín de los Andes con Villa La Angostura, a unos 196 km de Bariloche. En invierno puede cerrar por nieve y las cadenas son obligatorias. Solo con excursión organizada."
+  },
+  {
+    id: "calafate",
+    name: "El Calafate",
+    when: "12–14 julio",
+    nights: "2 noches",
+    tease: "El glaciar Perito Moreno y cordero patagónico.",
+    intro: "El día completo es para el Perito Moreno. En invierno algunos hoteles y restaurantes cierran, así que reserva con tiempo.",
+    visit: [
+      ["Pasarelas del Glaciar Perito Moreno", "Abiertas todo el año, a unos 80 km de la ciudad.", "Glaciar Perito Moreno, Santa Cruz, Argentina"],
+      ["Puerto Bajo de las Sombras", "Salida de los barcos hacia el glaciar. Hielo &amp; Aventura organiza la navegación y el minitrekking.", "Puerto Bajo de las Sombras, Perito Moreno Glacier, Argentina"],
+      ["Laguna Nimez", "Sendero de aves cerca del centro.", "Reserva Laguna Nimez, El Calafate, Argentina"],
+      ["Centro de El Calafate", "Avenida del Libertador, tiendas y restaurantes.", "Avenida del Libertador, El Calafate, Argentina"]
+    ],
+    eat: [
+      ["La Tablita", "Parrilla y cordero patagónico. Reservar.", "Cnel. Rosales 28", "La Tablita, Cnel. Rosales 28, El Calafate"],
+      ["Isabel Cocina al Disco", "Cocina patagónica al disco.", "Perito Moreno 95", "Isabel Cocina al Disco, Perito Moreno 95, El Calafate"],
+      ["Pura Vida", "Cocina casera en ambiente acogedor.", "Av. del Libertador 1876", "Pura Vida, Av. del Libertador 1876, El Calafate"],
+      ["Mi Viejo", "Parrilla clásica y cordero.", "Av. del Libertador 1108", "Mi Viejo, Av. del Libertador 1108, El Calafate"]
+    ],
+    warn: "Minitrekking sobre el hielo: en 2025 la temporada empezó el 19 de julio, así que puede no operar del 12 al 14. Confirma con Hielo &amp; Aventura."
+  },
+  {
+    id: "ushuaia",
+    name: "Ushuaia",
+    when: "14–16 julio",
+    nights: "2 noches",
+    tease: "Tren del Fin del Mundo, Canal Beagle y centolla.",
+    intro: "Las excursiones del Canal Beagle y del parque nacional siguen en invierno, con menos horas de luz.",
+    visit: [
+      ["Tren del Fin del Mundo", "Compra entradas con anticipación.", "Estación del Fin del Mundo, Ushuaia, Argentina"],
+      ["Parque Nacional Tierra del Fuego", "Senderos y bosques con nieve.", "Parque Nacional Tierra del Fuego, Ushuaia, Argentina"],
+      ["Muelle turístico y Canal Beagle", "Salidas de navegación hacia el faro Les Éclaireurs.", "Muelle Turístico, Ushuaia, Argentina"],
+      ["Cerro Castor", "Esquí y la temporada de nieve más larga de Sudamérica.", "Cerro Castor, Ushuaia, Argentina"],
+      ["Museo del Fin del Mundo", "Maipú 173. Horario 2026: lunes a viernes 10 a 19 h, sábados 13 a 19 h.", "Museo del Fin del Mundo, Maipú 173, Ushuaia"]
+    ],
+    eat: [
+      ["Kaupé", "Centolla y merluza negra. Reservar.", "Roca 470", "Kaupé Restaurante, Roca 470, Ushuaia"],
+      ["Kalma Restó", "Menú de degustación fueguino. Reservar con semanas de anticipación.", "Gobernador Valdez 293 (otra fuente dice Gobernador Campos 230). Confirma la dirección al reservar.", "Kalma Resto, Ushuaia, Argentina"],
+      ["Kuar Resto Bar", "Cordero y centolla frente al Canal Beagle.", "Perito Moreno 2232", "Kuar Resto Bar, Perito Moreno 2232, Ushuaia"],
+      ["Kuar 1900", "Misma casa, en el centro.", "Av. San Martín 471", "Kuar 1900, Av. San Martín 471, Ushuaia"],
+      ["El Viejo Marino", "Mariscos, un clásico caro y recomendado.", "Centro", "El Viejo Marino, Ushuaia, Argentina"],
+      ["Chez Manu", "Cocina francesa con producto local. Verifica el horario de invierno.", "Centro", "Chez Manu, Ushuaia, Argentina"]
+    ],
+    warn: "No te pierdas la centolla, la merluza negra y el cordero fueguino al asador."
+  },
+  {
+    id: "regreso",
+    name: "Buenos Aires y regreso",
+    when: "16–17/18 julio",
+    nights: "1–2 noches según vuelos",
+    tease: "La Boca, Puerto Madero y los aeropuertos de regreso.",
+    intro: "El tiempo depende de los vuelos. Aquí entra lo que no cupo en la primera estadía.",
+    visit: [
+      ["La Boca y Caminito", "Barrio de colores y tango.", "Caminito, La Boca, Buenos Aires"],
+      ["Puerto Madero", "Paseo junto al agua.", "Puerto Madero, Buenos Aires, Argentina"],
+      ["Reserva Ecológica Costanera Sur", "Caminata en la naturaleza dentro de la ciudad.", "Reserva Ecológica Costanera Sur, Buenos Aires"],
+      ["Feria de San Telmo", "Solo si te quedas hasta el domingo 18.", "Feria de San Telmo, Defensa, Buenos Aires"]
+    ],
+    eat: [
+      ["Una parrilla que no probaste", "Elige otra de la lista de Buenos Aires para la cena de despedida.", "Ver Buenos Aires", "Parrilla Buenos Aires, Argentina"]
+    ],
+    warn: "Los vuelos desde Ushuaia suelen llegar a Aeroparque y el vuelo internacional sale de Ezeiza. Deja margen entre ambos.",
+    airports: [
+      ["Aeroparque Jorge Newbery", "Vuelos nacionales", "Aeroparque Jorge Newbery, Buenos Aires"],
+      ["Aeropuerto de Ezeiza", "Vuelos internacionales", "Aeropuerto Internacional Ezeiza, Buenos Aires"]
+    ]
+  }
+];
+
+var TIPS = [
+  "Don Julio: reservar unas 2 semanas antes.",
+  "Kalma Restó y Kaupé en Ushuaia: reservar con semanas de anticipación.",
+  "Tren del Fin del Mundo: comprar entradas con anticipación.",
+  "Minitrekking en el Perito Moreno: confirmar con Hielo &amp; Aventura si opera del 12 al 14.",
+  "Siete Lagos: solo con excursión organizada y revisando el estado de la ruta.",
+  "Restaurantes de El Calafate: confirmar el día de cierre semanal.",
+  "Recoleta, Teatro Colón y La Boca son clásicos, pero sus horarios no se verificaron: confírmalos antes de ir."
+];
+
+var LINKS = {
+  "Don Julio": { web: "https://www.parrilladonjulio.com.ar/", ig: "https://www.instagram.com/donjulioparrilla/" },
+  "La Cabrera": { web: "https://www.lacabrera.com.ar/" },
+  "Hilton Buenos Aires": { web: "https://www.hilton.com/es/hotels/buehihh-hilton-buenos-aires/" },
+  "Cerro Catedral": { web: "https://www.catedralaltapatagonia.com/" },
+  "Puerto Bajo de las Sombras": { web: "https://www.hieloyaventura.com/" },
+  "La Tablita": { web: "https://la-tablita.com/", fb: "https://www.facebook.com/latablitacalafate/", ig: "https://www.instagram.com/latablitaelcalafate/" },
+  "Kaupé": { web: "https://www.kaupe.com.ar/", fb: "https://www.facebook.com/Kaupe.restaurant/", ig: "https://www.instagram.com/kaupe_restaurant/" },
+  "Kuar 1900": { web: "https://kuar.com.ar/bar/" },
+  "Tren del Fin del Mundo": { web: "https://www.trendelfindelmundo.com.ar/", ig: "https://www.instagram.com/eltrendelfindelmundo/", fb: "https://www.facebook.com/eltrendelfindelmundo/" },
+  "Arakur Ushuaia Resort &amp; Spa": { web: "https://arakur.com" }
+};
+
+// Iconos SVG reutilizables
+var ICONS = {
+  mapPin: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  extLink: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>',
+  hotel: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>',
+  compass: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  utensils: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+  plane: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+  alert: '<svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  checkSquare: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'
+};
+
+function mapUrl(q) {
+  return BASE + encodeURIComponent(q);
+}
+
+function socialLinksHtml(name) {
+  var L = LINKS[name];
+  if (!L) return "";
+  var labels = [
+    ["web", "Sitio web"],
+    ["ig", "Instagram"],
+    ["fb", "Facebook"]
+  ];
+  var pills = labels.map(function (p) {
+    if (!L[p[0]]) return "";
+    return '<a href="' + L[p[0]] + '" target="_blank" rel="noopener noreferrer" aria-label="' + p[1] + ' de ' + name + '" ' +
+      'class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">' +
+      '<span>' + p[1] + '</span>' + ICONS.extLink + '</a>';
+  }).join("");
+  return pills ? '<div class="flex flex-wrap gap-1.5 mt-2.5">' + pills + '</div>' : "";
+}
+
+function placeRowHtml(name, desc, addr, q, extraActionHtml) {
+  return '<li class="group bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-200 city-left-bar">' +
+    '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3.5">' +
+      '<div class="min-w-0 flex-1">' +
+        '<h4 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">' + name + '</h4>' +
+        '<p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">' + desc + '</p>' +
+        (addr ? '<p class="inline-flex items-start gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 mt-2 bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1 rounded-lg border border-slate-200/60 dark:border-slate-700/60">' +
+          '<span class="mt-0.5 text-slate-400">' + ICONS.mapPin + '</span><span>' + addr + '</span></p>' : '') +
+        socialLinksHtml(name) +
+      '</div>' +
+      '<div class="flex flex-wrap sm:flex-col items-stretch sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">' +
+        '<a href="' + mapUrl(q) + '" target="_blank" rel="noopener noreferrer" aria-label="Ver ' + name + ' en Google Maps" ' +
+          'class="city-btn inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-[0.98]">' +
+          ICONS.mapPin + '<span>Google Maps</span></a>' +
+        (extraActionHtml || '') +
+      '</div>' +
+    '</div>' +
+  '</li>';
+}
+
+function hotelSectionHtml(id) {
+  var h = HOTELS[id];
+  var header = '<div class="flex items-center gap-2 mt-8 mb-3">' +
+    '<span class="p-1.5 rounded-lg city-badge">' + ICONS.hotel + '</span>' +
+    '<h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">Dónde dormir</h3>' +
+  '</div>';
+
+  if (!h) {
+    return header + '<div class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-[#111827]/60 p-5">' +
+      '<p class="font-display font-bold text-slate-900 dark:text-white">Hotel por definir</p>' +
+      '<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Aquí aparecerá el nombre, la dirección y el mapa cuando lo tengas.</p>' +
+    '</div>';
+  }
+
+  var extraBtn = h.link
+    ? '<a href="' + h.link + '" target="_blank" rel="noopener noreferrer" aria-label="Ver el anuncio en Airbnb" ' +
+      'class="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 transition">' +
+      '<span>Ver en Airbnb</span>' + ICONS.extLink + '</a>'
+    : '';
+
+  return header + '<ul class="space-y-3">' +
+    placeRowHtml(h.n, h.link ? "Alojamiento en Airbnb." : "Tu hotel en esta parada.", h.a || "", h.q || h.n, extraBtn) +
+  '</ul>';
+}
+
+// Estado de checklist en localStorage
+function getChecklistState() {
+  try {
+    return JSON.parse(localStorage.getItem("arg_julio_checklist") || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function toggleTip(idx) {
+  var state = getChecklistState();
+  state[idx] = !state[idx];
+  try {
+    localStorage.setItem("arg_julio_checklist", JSON.stringify(state));
+  } catch (e) {}
+  route();
+}
+
+function resetTips() {
+  try {
+    localStorage.removeItem("arg_julio_checklist");
+  } catch (e) {}
+  route();
+}
+
+// Imagen de portada proporcionada por el usuario (con respaldo elegante si se abre fuera de contexto)
+var COVER_IMG = "GEM_PHOTO_00CF783C-D6A4-40AD-B48B-07C3E641A5CC_L0_001_recent_photo_A13C8E0B-1352-473E-A45C-D4ED8A444085.jpg";
+var COVER_ALT = "Ilustración de la familia en la nieve de la Patagonia, tirando de un trineo frente a las montañas y un glaciar con cartel Excursión Argentina";
+var COVER_FALLBACK_ONERROR = "this.onerror=null;this.src='https://placehold.co/1600x900/0f172a/e0f2fe?text=Excursi%C3%B3n+Argentina+%C2%B7+Patagonia';";
+
+// Vista de Portada Inicial
+function renderCover() {
+  return '<div class="animate-view max-w-4xl mx-auto">' +
+    '<section class="relative overflow-hidden rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 shadow-2xl p-3 sm:p-5">' +
+      '<div class="relative overflow-hidden rounded-2xl shadow-lg bg-sky-100 dark:bg-slate-900">' +
+        '<img src="' + COVER_IMG + '" onerror="' + COVER_FALLBACK_ONERROR + '" alt="' + COVER_ALT + '" fetchpriority="high" decoding="async" class="w-full h-auto object-cover block rounded-2xl transition-transform duration-700 hover:scale-[1.01]">' +
+      '</div>' +
+      '<div class="text-center px-3 sm:px-8 pt-6 pb-4">' +
+        '<span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 text-xs font-bold tracking-widest uppercase text-sky-700 dark:text-sky-300">' +
+          'Patagonia · Fin del mundo' +
+        '</span>' +
+        '<h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mt-3 leading-[1.08]">Excursión Argentina</h1>' +
+        '<p class="text-slate-600 dark:text-slate-300 text-sm sm:text-lg mt-2.5 max-w-xl mx-auto leading-relaxed">' +
+          'Buenos Aires, Bariloche, El Calafate y Ushuaia, del 5 al 18 de julio.' +
+        '</p>' +
+        '<div class="mt-6 flex flex-wrap items-center justify-center gap-3">' +
+          '<a href="#inicio" class="inline-flex items-center justify-center gap-2.5 text-sm sm:text-base font-bold px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-sky-600 to-teal-600 hover:from-indigo-500 hover:via-sky-500 hover:to-teal-500 text-white shadow-lg shadow-sky-600/20 transition-all active:scale-[0.98]">' +
+            '<span>Explorar el itinerario</span>' +
+            '<span aria-hidden="true">→</span>' +
+          '</a>' +
+          '<a href="#antes" class="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">' +
+            ICONS.checkSquare + '<span>Antes de ir</span>' +
+          '</a>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+  '</div>';
+}
+
+// Vista Principal (Inicio)
+function renderHome() {
+  var totalPlaces = CITIES.reduce(function (acc, c) { return acc + c.visit.length; }, 0);
+  var totalEat = CITIES.reduce(function (acc, c) { return acc + c.eat.length; }, 0);
+  var checkState = getChecklistState();
+  var checkedCount = TIPS.filter(function (_, idx) { return !!checkState[idx]; }).length;
+
+  // Hero editorial contemporáneo con la ilustración protagonista en la cabecera
+  var hero = '<section class="relative overflow-hidden rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-slate-800 shadow-xl">' +
+    '<!-- Banner fotográfico / ilustración protagonista -->' +
+    '<div class="p-3 sm:p-4 pb-0 sm:pb-0">' +
+      '<div class="relative overflow-hidden rounded-2xl shadow-md bg-sky-100 dark:bg-slate-900">' +
+        '<img src="' + COVER_IMG + '" onerror="' + COVER_FALLBACK_ONERROR + '" alt="' + COVER_ALT + '" decoding="async" class="w-full max-h-[380px] sm:max-h-[440px] object-cover object-center block rounded-2xl">' +
+        '<div class="absolute top-3 left-3 sm:top-4 sm:left-4">' +
+          '<a href="#portada" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md text-white text-xs font-semibold border border-white/15 shadow-sm transition">' +
+            '<span>Ver portada completa</span>' +
+          '</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="p-6 sm:p-8">' +
+      '<div class="max-w-2xl">' +
+        '<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/70 text-xs font-bold tracking-wide text-indigo-700 dark:text-indigo-300 uppercase mb-3">' +
+          '<span>Patagonia Invierno &amp; Buenos Aires</span>' +
+          '<span class="opacity-40">•</span>' +
+          '<span>5 – 17/18 de julio</span>' +
+        '</div>' +
+        '<h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.08] text-slate-900 dark:text-white">Viaje a Argentina en julio</h1>' +
+        '<p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">Del 5 al 17 o 18 de julio, con cuatro ciudades y vuelos internos entre ellas. Abre una parada para ver qué visitar, dónde comer y el mapa de cada lugar.</p>' +
+      '</div>' +
+
+      '<!-- Métricas resumen -->' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">' +
+        '<div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/60">' +
+          '<span class="block text-xs text-slate-500 dark:text-slate-400 font-medium">Etapas</span>' +
+          '<span class="block font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mt-0.5">5 paradas</span>' +
+        '</div>' +
+        '<div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/60">' +
+          '<span class="block text-xs text-slate-500 dark:text-slate-400 font-medium">Duración</span>' +
+          '<span class="block font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mt-0.5">11–12 noches</span>' +
+        '</div>' +
+        '<div class="bg-sky-50/70 dark:bg-sky-950/30 rounded-2xl p-3.5 border border-sky-200/70 dark:border-sky-800/50">' +
+          '<span class="block text-xs text-sky-700 dark:text-sky-300 font-medium">Imperdibles</span>' +
+          '<span class="block font-display font-bold text-xl sm:text-2xl text-sky-700 dark:text-sky-300 mt-0.5">' + totalPlaces + ' lugares</span>' +
+        '</div>' +
+        '<div class="bg-indigo-50/70 dark:bg-indigo-950/30 rounded-2xl p-3.5 border border-indigo-200/70 dark:border-indigo-800/50">' +
+          '<span class="block text-xs text-indigo-700 dark:text-indigo-300 font-medium">Gastronomía</span>' +
+          '<span class="block font-display font-bold text-xl sm:text-2xl text-indigo-700 dark:text-indigo-300 mt-0.5">' + totalEat + ' restaurantes</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+// ... existing code ... -->
+// Enrutador por hash
+function route() {
+  var raw = (location.hash || "").replace("#", "");
+  var app = document.getElementById("app");
+  var cityIndex = CITIES.findIndex(function (c) { return c.id === raw; });
+  var activeId = cityIndex >= 0 ? CITIES[cityIndex].id : (raw === "antes" ? "antes" : "inicio");
+
+  renderTopNav(activeId);
+
+  if (cityIndex >= 0) {
+    app.innerHTML = renderCity(cityIndex);
+    document.title = CITIES[cityIndex].name + " · Viaje a Argentina en julio";
+  } else if (raw === "antes") {
+    app.innerHTML = renderTips();
+    document.title = "Antes de ir · Viaje a Argentina en julio";
+  } else if (raw === "inicio") {
+    app.innerHTML = renderHome();
+    document.title = "Viaje a Argentina en julio";
+  } else {
+    app.innerHTML = renderCover();
+    document.title = "Excursión Argentina · Viaje a Argentina en julio";
+  }
+
+  window.scrollTo(0, 0);
+}
+
+initTheme();
+// ... existing code ... -->
