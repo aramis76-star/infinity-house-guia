@@ -120,6 +120,17 @@ h3.grp::before{content:"";width:6px;height:22px;border-radius:3px;background:var
 .hotel.empty{margin-top:10px;border:2px dashed var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
 .hotel.empty b{display:block}
 .hotel.empty .k{color:var(--mute);font-size:14px}
+
+/* Pulido: acciones agrupadas, tarjeta clicable completa, objetivos táctiles de 44px. */
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:none}
+.map.alt{background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.stop:has(.btn) .btn::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.stop:has(.btn:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.stop .btn:focus-visible{outline:none}
+@media (hover:hover){.stop:has(.btn){cursor:pointer}}
+p,li{text-wrap:pretty}
+@media (pointer:coarse){.map,.links a,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@media (max-width:420px){.acts{justify-content:flex-start}}
 </style>
 <script>
 var COLORS={bsas:"#c4b5fd",bariloche:"#a5d8f3",calafate:"#a7f0d2",ushuaia:"#f9b8d6",regreso:"#fcd5a5"};
@@ -138,8 +149,8 @@ function hotelBlock(id){
   var h=HOTELS[id];
   var out='<h3 class="grp">Dónde dormir</h3>';
   if(!h){return out+'<div class="hotel empty"><b>Hotel por definir</b><span class="k">Aquí aparecerá el nombre, la dirección y el mapa cuando lo tengas.</span></div>'}
-  var r=row(h.n,h.link?"Alojamiento en Airbnb.":"Tu hotel en esta parada.",h.a||"",h.q||h.n);
-  if(h.link){r=r.replace(/<\/li>$/,'<a class="map" target="_blank" rel="noopener" href="'+h.link+'" aria-label="Ver el anuncio en Airbnb">Ver en Airbnb</a></li>')}
+  var x=h.link?'<a class="map alt" target="_blank" rel="noopener" href="'+h.link+'" aria-label="Ver el anuncio en Airbnb">Ver en Airbnb</a>':'';
+  var r=row(h.n,h.link?"Alojamiento en Airbnb.":"Tu hotel en esta parada.",h.a||"",h.q||h.n,x);
   return out+'<ul class="place-list">'+r+'</ul>';
 }
 var BASE ="https://www.google.com/maps/search/?api=1&query=";
@@ -252,8 +263,8 @@ function social(n){
   return s+'</span>';
 }
 function link(q){return BASE+encodeURIComponent(q)}
-function row(name,desc,addr,q){
-  return '<li class="place"><div class="t"><b>'+name+'</b><span class="k">'+desc+'</span>'+(addr?'<span class="a">'+addr+'</span>':'')+social(name)+'</div><a class="map" target="_blank" rel="noopener" href="'+link(q)+'" aria-label="Ver '+name+' en Google Maps">Ver en el mapa</a></li>';
+function row(name,desc,addr,q,extra){
+  return '<li class="place"><div class="t"><b>'+name+'</b><span class="k">'+desc+'</span>'+(addr?'<span class="a">'+addr+'</span>':'')+social(name)+'</div><div class="acts"><a class="map" target="_blank" rel="noopener" href="'+link(q)+'" aria-label="Ver '+name+' en Google Maps">Ver en el mapa</a>'+(extra||'')+'</div></li>';
 }
 function home(){
   var h='<div class="hero"><h1>Viaje a Argentina en julio</h1><p>Del 5 al 17 o 18 de julio, con cuatro ciudades y vuelos internos entre ellas. Abre una parada para ver qué visitar, dónde comer y el mapa de cada lugar.</p><div class="chips">'+CITIES.map(function(c){return '<a class="chip" style="'+cs(c.id)+'" href="#'+c.id+'">'+c.name+'</a>'}).join("")+'</div></div><ul class="grid">';
@@ -261,7 +272,7 @@ function home(){
   CITIES.forEach(function(c){
     h+='<li class="stop" style="'+cs(c.id)+'"><span class="when">'+c.when+'</span><h2>'+c.name+'</h2><span class="nights">'+c.nights+' · '+c.visit.length+' lugares · '+c.eat.length+(c.eat.length===1?' restaurante':' restaurantes')+'</span><p class="tease">'+c.tease+'</p><p class="hline">'+hl(c.id)+'</p><a class="btn" href="#'+c.id+'">Ver lugares y restaurantes</a></li>';
   });
-  h+='<li class="stop wide"><span class="when">Antes de salir</span><h2>Antes de ir</h2><p class="tease">Reservas y datos por confirmar.</p><a class="btn ghost" href="#antes">Ver la lista</a></li></ul>';
+  h+='<li class="stop wide"><span class="when">Pendientes</span><h2>Antes de ir</h2><p class="tease">Reservas y datos por confirmar.</p><a class="btn ghost" href="#antes">Ver la lista</a></li></ul>';
   return h;
 }
 function city(i){
@@ -299,7 +310,6 @@ function route(){
   var i=CITIES.findIndex(function(c){return c.id===id});
   app.setAttribute("style", i>=0 ? cs(id) : "");
   app.innerHTML = i>=0 ? city(i) : id==="antes" ? tips() : id==="inicio" ? home() : cover();
-  var h1=app.querySelector("h1");
   document.title=(i>=0?CITIES[i].name:id==="antes"?"Antes de ir":"Viaje a Argentina")+" · Viaje a Argentina en julio";
   app.setAttribute("tabindex","-1");
   window.scrollTo(0,0);
