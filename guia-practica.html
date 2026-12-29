@@ -94,7 +94,7 @@ body{background:var(--shell)}
 .app{max-width:600px;padding:0 0 calc(90px + env(safe-area-inset-bottom))}
 .shell{border-radius:0;padding:0;box-shadow:none;overflow:visible;min-height:100dvh}
 .in{padding:0 18px}
-.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:rgba(250,248,243,.96);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:var(--shell);border-bottom:1px solid var(--line)}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid var(--line2);color:var(--ink);font:700 .84rem var(--sans);text-decoration:none}
 .pill.back{background:var(--green);border-color:var(--green);color:#fff}
 .pill.again{margin-top:22px;border-color:var(--green);color:var(--green)}
@@ -158,7 +158,14 @@ body{background:var(--shell)}
 .checks input{flex:none;width:26px;height:26px;accent-color:var(--green)}
 .checks input:checked+span{color:var(--muted);text-decoration:line-through}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #58a98f;outline-offset:2px}
-@media (max-width:350px){.tb{width:50px;height:50px}.tile-label{font-size:.7rem}}
+.grid{grid-template-columns:repeat(3,1fr);gap:11px;padding:0 16px}
+.tile{aspect-ratio:1/1;justify-content:center;gap:10px;padding:8px 2px;background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:0 6px 16px rgba(110,95,50,.06);transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.tile .tb{width:42px;height:42px;background:none!important;box-shadow:none;color:var(--green);border-radius:0;transform:none!important}
+.tile .tb svg{width:42px;height:42px}
+.tile-label{font-size:.76rem;font-weight:800;line-height:1.2;overflow-wrap:normal;color:var(--ink)}
+.s-head .tb,#s-emergency .tb{background:#fff;color:var(--green);border:2px solid var(--line);box-shadow:none}
+@media (max-width:350px){.grid{gap:8px;padding:0 10px}.tile{border-radius:22px}.tile .tb,.tile .tb svg{width:34px;height:34px}.tile-label{font-size:.66rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .vid{margin-left:auto;font:700 .76rem var(--sans);padding:4px 10px;border-radius:999px;background:#edf2ea;color:var(--green);white-space:nowrap}
 @media print{
@@ -716,7 +723,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <div class="welcome"><p><span class="es">¡Bienvenidos a Infinity House! 🌴 Aquí tienen todo para disfrutar la estadía: cómo entrar, el Wi-Fi, la piscina, nuestros lugares favoritos y qué hacer si algo falla. Cualquier duda, escríbannos.</span><span class="en">Welcome to Infinity House! 🌴 Everything for your stay is here: how to get in, the Wi-Fi, the pool, our favorite places and what to do if something goes wrong. Any questions, just message us.</span></p><p class="sign">Néstor, Ingrid <span class="es">y</span><span class="en">&amp;</span> Loly</p></div>
 <div class="times"><div><b><span class="lbl " data-es="Entrada" data-en="Check-in">Entrada</span></b><strong>3:00 p.m.</strong></div><div><b><span class="lbl " data-es="Salida" data-en="Check-out">Salida</span></b><strong>11:00 a.m.</strong></div></div>
 <h2 class="menu-t" id="menu"><span class="lbl " data-es="Menú" data-en="Menu">Menú</span></h2><p class="menu-s"><span class="lbl " data-es="Toca cada botón para ver la información" data-en="Tap a button to see the information">Toca cada botón para ver la información</span></p>
-<nav class="grid"><a class="tile" href="#hosts"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 19.6c0-3.6 2.7-5.8 6.2-5.8s6.2 2.2 6.2 5.8"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 6M17.6 14.4c2.2.7 3.6 2.6 3.6 5.2"/></svg></span><span class="lbl tile-label" data-es="Anfitriones" data-en="Hosts">Anfitriones</span></a><a class="tile" href="#location"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s-6.6-5.7-6.6-11.2a6.6 6.6 0 0 1 13.2 0c0 5.5-6.6 11.2-6.6 11.2z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span class="lbl tile-label" data-es="Cómo llegar" data-en="Getting here">Cómo llegar</span></a><a class="tile" href="#checkin"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.6" r="4.2"/><path d="m11 12.6 8.6-8.6M16 7.6l2.8 2.8M13.4 10.2l1.8 1.8"/></svg></span><span class="lbl tile-label" data-es="Entrada y salida" data-en="Check-in / out">Entrada y salida</span></a><a class="tile" href="#wifi"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 9.2a13.8 13.8 0 0 1 18.8 0"></path><path d="M5.8 12.6a9.2 9.2 0 0 1 12.4 0"></path><path d="M9 15.9a4.6 4.6 0 0 1 6 0"></path><circle cx="12" cy="19.2" fill="currentColor" r="1.1" stroke="none"></circle></svg></span><span class="lbl tile-label" data-es="Wi-Fi" data-en="Wi-Fi">Wi-Fi</span></a><a class="tile" href="#howto"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.4c0-2-3-3.4-3-7.2a5.8 5.8 0 0 1 11.6 0c0 3.8-3 5.2-3 7.2z"/><path d="M9.8 20.6h4.4"/></svg></span><span class="lbl tile-label" data-es="Cómo funciona" data-en="How it works">Cómo funciona</span></a><a class="tile" href="#checkout"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.4H6.4a1.8 1.8 0 0 0-1.8 1.8v11.6a1.8 1.8 0 0 0 1.8 1.8H10"/><path d="M10 12h10M16.4 8.2 20.2 12l-3.8 3.8"/></svg></span><span class="lbl tile-label" data-es="Reglas de salida" data-en="Checkout rules">Reglas de salida</span></a><a class="tile" href="#safety"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 7.4 2.8v5.4c0 4.8-3.2 8.2-7.4 9.8-4.2-1.6-7.4-5-7.4-9.8V5.800z"/><path d="m8.800 12 2.300 2.300 4.200-4.600"/></svg></span><span class="lbl tile-label" data-es="Seguridad" data-en="Safety">Seguridad</span></a><a class="tile" href="#services"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 17.2a7.8 7.8 0 0 1 15.6 0z"></path><path d="M2.6 20h18.8"></path><path d="M12 9.4V7.6"></path><circle cx="12" cy="6.4" r="1.2"></circle></svg></span><span class="lbl tile-label" data-es="Servicios extra" data-en="Extra services">Servicios extra</span></a><a class="tile" href="#food"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3v6.2a2.3 2.3 0 0 0 4.6 0V3"></path><path d="M8.5 3v18"></path><path d="M17.4 21V3c-2.3 1.3-3.6 4-3.6 7.2v3.3h3.6"></path></svg></span><span class="lbl tile-label" data-es="Dónde comer" data-en="Where to eat">Dónde comer</span></a><a class="tile" href="#breakfast"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 9.600h12v5.400a4.600 4.600 0 0 1-4.600 4.600H9.200A4.600 4.600 0 0 1 4.600 15z"/><path d="M16.600 11h1.200a2.500 2.500 0 0 1 0 5h-1.400M8.200 3.600v2.600M12.600 3.600v2.600"/></svg></span><span class="lbl tile-label" data-es="Desayuno y café" data-en="Breakfast and coffee">Desayuno y café</span></a><a class="tile" href="#bars"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 5h14.800L12 13z"/><path d="M12 13v6.800M8 19.800h8M7.400 8h9.200"/></svg></span><span class="lbl tile-label" data-es="Bares y noche" data-en="Bars and nightlife">Bares y noche</span></a><a class="tile" href="#super"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.7 9.1a1.6 1.6 0 0 1-1.6 1.4H6.3a1.6 1.6 0 0 1-1.6-1.4z"></path><path d="M7.6 10 10 4.6M16.4 10 14 4.6"></path><path d="M9.2 13.4v4.2M12 13.4v4.2M14.8 13.4v4.2"></path></svg></span><span class="lbl tile-label" data-es="Supermercados" data-en="Supermarkets">Supermercados</span></a><a class="tile" href="#malls"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.400 8h13.200l1 12.200H4.400z"/><path d="M8.600 10.600V7.200a3.400 3.400 0 0 1 6.800 0v3.400"/></svg></span><span class="lbl tile-label" data-es="Compras" data-en="Shopping">Compras</span></a><a class="tile" href="#fun"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.600 7h16.800v3.200a1.900 1.900 0 0 0 0 3.600V17H3.600v-3.200a1.900 1.900 0 0 0 0-3.600z"/><path d="M14.600 7.200v1.600M14.600 11.200v1.600M14.600 15.200v1.600"/></svg></span><span class="lbl tile-label" data-es="Paseos y diversión" data-en="Outings and fun">Paseos y diversión</span></a><a class="tile" href="#nature"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.800 19 6.400-10.800L13 14.400l2.200-3.200L21.200 19z"/><circle cx="16.800" cy="6.200" r="1.900"/></svg></span><span class="lbl tile-label" data-es="Naturaleza y aventura" data-en="Nature and adventure">Naturaleza y aventura</span></a><a class="tile" href="#beaches"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.200v9M4.600 10.600a7.600 7.600 0 0 1 14.800 0z"/><path d="M2.800 16.600c1.600 0 1.600 1 3.100 1s1.500-1 3-1 1.600 1 3.100 1 1.500-1 3-1 1.600 1 3.100 1 1.500-1 3.100-1M2.800 20.200c1.600 0 1.600 1 3.100 1s1.500-1 3-1 1.600 1 3.100 1 1.500-1 3-1 1.600 1 3.100 1 1.500-1 3.100-1"/></svg></span><span class="lbl tile-label" data-es="Playas" data-en="Beaches">Playas</span></a><a class="tile" href="#events"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect height="15.5" rx="2.6" width="16" x="4" y="5"></rect><path d="M8.2 3v4M15.8 3v4M4 10h16"></path><g fill="currentColor" stroke="none"><circle cx="8.3" cy="13.4" r=".9"></circle><circle cx="12" cy="13.4" r=".9"></circle><circle cx="15.7" cy="13.4" r=".9"></circle><circle cx="8.3" cy="16.9" r=".9"></circle><circle cx="12" cy="16.9" r=".9"></circle><circle cx="15.7" cy="16.9" r=".9"></circle></g></svg></span><span class="lbl tile-label" data-es="Eventos" data-en="Events">Eventos</span></a><a class="tile" href="#gas"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V5.600A1.600 1.600 0 0 1 6.600 4h5.800A1.600 1.600 0 0 1 14 5.600V20M3.600 20h11.800M7.600 7.200h3.800v3.200H7.600z"/><path d="M14 12.400h1.600a1.400 1.400 0 0 1 1.400 1.400v2.400a1.500 1.500 0 0 0 3 0V9.400L17.200 6.600"/></svg></span><span class="lbl tile-label" data-es="Gasolineras" data-en="Gas stations">Gasolineras</span></a><a class="tile" href="#pharmacy"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.200v7.600M8.200 12h7.600"/></svg></span><span class="lbl tile-label" data-es="Farmacias" data-en="Pharmacies">Farmacias</span></a><a class="tile sos" href="#emergency"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4.2c0-.5.4-.9.9-.9h2.6l1.5 3.9-1.9 1.3a11.2 11.2 0 0 0 5.4 5.4l1.3-1.9 3.9 1.5v2.6c0 .5-.4.9-.9.9A14.6 14.6 0 0 1 5.2 4.2z"></path></svg></span><span class="lbl tile-label" data-es="Emergencias" data-en="Emergencies">Emergencias</span></a><a class="tile" href="#faq"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.400"/><path d="M9.600 9.800a2.500 2.500 0 1 1 3.700 2.200c-.8.500-1.300 1-1.300 1.900"/><circle cx="12" cy="16.600" r=".6" fill="currentColor"/></svg></span><span class="lbl tile-label" data-es="Preguntas" data-en="Questions">Preguntas</span></a><a class="tile" href="#links"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.800a3.800 3.800 0 0 0 5.400 0l3-3a3.800 3.800 0 0 0-5.400-5.400l-1 1"/><path d="M14 10.200a3.800 3.800 0 0 0-5.400 0l-3 3a3.800 3.800 0 0 0 5.400 5.400l1-1"/></svg></span><span class="lbl tile-label" data-es="Links útiles" data-en="Useful links">Links útiles</span></a><a class="tile" href="#review"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.800 2.500 5.200 5.700.8-4.100 4 1 5.600L12 16.700l-5.100 2.700 1-5.600-4.100-4 5.700-.8z"/></svg></span><span class="lbl tile-label" data-es="Reseña" data-en="Review">Reseña</span></a><a class="tile" href="https://wa.me/17875310123" target="_blank" rel="noopener noreferrer"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4.200a8.200 8.200 0 1 1 3.100 3z"/><path d="M9.200 8.600c-.3 3.200 3 6.300 6 6l.6-1.600-2-1-.9.900c-1-.4-1.700-1.200-2.100-2.100l.9-.9-.9-1.900z"/></svg></span><span class="tile-label">WhatsApp</span></a></nav>
+<nav class="grid"><a class="tile" href="#hosts"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 19.6c0-3.6 2.7-5.8 6.2-5.8s6.2 2.2 6.2 5.8"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 6M17.6 14.4c2.2.7 3.6 2.6 3.6 5.2"/></svg></span><span class="lbl tile-label" data-es="Anfitriones" data-en="Hosts">Anfitriones</span></a><a class="tile" href="#location"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s-6.6-5.7-6.6-11.2a6.6 6.6 0 0 1 13.2 0c0 5.5-6.6 11.2-6.6 11.2z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span class="lbl tile-label" data-es="Cómo llegar" data-en="Getting here">Cómo llegar</span></a><a class="tile" href="#checkin"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.6" r="4.2"/><path d="m11 12.6 8.6-8.6M16 7.6l2.8 2.8M13.4 10.2l1.8 1.8"/></svg></span><span class="lbl tile-label" data-es="Entrada y salida" data-en="Check-in / out">Entrada y salida</span></a><a class="tile" href="#wifi"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 9.2a13.8 13.8 0 0 1 18.8 0"></path><path d="M5.8 12.6a9.2 9.2 0 0 1 12.4 0"></path><path d="M9 15.9a4.6 4.6 0 0 1 6 0"></path><circle cx="12" cy="19.2" fill="currentColor" r="1.1" stroke="none"></circle></svg></span><span class="lbl tile-label" data-es="Wi-Fi" data-en="Wi-Fi">Wi-Fi</span></a><a class="tile" href="#howto"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.4c0-2-3-3.4-3-7.2a5.8 5.8 0 0 1 11.6 0c0 3.8-3 5.2-3 7.2z"/><path d="M9.8 20.6h4.4"/></svg></span><span class="lbl tile-label" data-es="Cómo funciona" data-en="How it works">Cómo funciona</span></a><a class="tile" href="#checkout"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.4H6.4a1.8 1.8 0 0 0-1.8 1.8v11.6a1.8 1.8 0 0 0 1.8 1.8H10"/><path d="M10 12h10M16.4 8.2 20.2 12l-3.8 3.8"/></svg></span><span class="lbl tile-label" data-es="Reglas de salida" data-en="Checkout rules">Reglas de salida</span></a><a class="tile" href="#safety"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 7.4 2.8v5.4c0 4.8-3.2 8.2-7.4 9.8-4.2-1.6-7.4-5-7.4-9.8V5.800z"/><path d="m8.800 12 2.300 2.300 4.200-4.600"/></svg></span><span class="lbl tile-label" data-es="Seguridad" data-en="Safety">Seguridad</span></a><a class="tile" href="#services"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 17.2a7.8 7.8 0 0 1 15.6 0z"></path><path d="M2.6 20h18.8"></path><path d="M12 9.4V7.6"></path><circle cx="12" cy="6.4" r="1.2"></circle></svg></span><span class="lbl tile-label" data-es="Servicios extra" data-en="Extra services">Servicios extra</span></a><a class="tile" href="#super"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.7 9.1a1.6 1.6 0 0 1-1.6 1.4H6.3a1.6 1.6 0 0 1-1.6-1.4z"></path><path d="M7.6 10 10 4.6M16.4 10 14 4.6"></path><path d="M9.2 13.4v4.2M12 13.4v4.2M14.8 13.4v4.2"></path></svg></span><span class="lbl tile-label" data-es="Supermercados" data-en="Supermarkets">Supermercados</span></a><a class="tile" href="#breakfast"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 9.600h12v5.400a4.600 4.600 0 0 1-4.600 4.600H9.200A4.600 4.600 0 0 1 4.600 15z"/><path d="M16.600 11h1.200a2.500 2.500 0 0 1 0 5h-1.400M8.200 3.600v2.600M12.600 3.600v2.600"/></svg></span><span class="lbl tile-label" data-es="Desayuno y café" data-en="Breakfast and coffee">Desayuno y café</span></a><a class="tile" href="#bars"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 5h14.800L12 13z"/><path d="M12 13v6.800M8 19.800h8M7.400 8h9.200"/></svg></span><span class="lbl tile-label" data-es="Bares y noche" data-en="Bars and nightlife">Bares y noche</span></a><a class="tile" href="#food"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3v6.2a2.3 2.3 0 0 0 4.6 0V3"></path><path d="M8.5 3v18"></path><path d="M17.4 21V3c-2.3 1.3-3.6 4-3.6 7.2v3.3h3.6"></path></svg></span><span class="lbl tile-label" data-es="Dónde comer" data-en="Where to eat">Dónde comer</span></a><a class="tile" href="#malls"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.400 8h13.200l1 12.200H4.400z"/><path d="M8.600 10.600V7.200a3.400 3.400 0 0 1 6.800 0v3.400"/></svg></span><span class="lbl tile-label" data-es="Compras" data-en="Shopping">Compras</span></a><a class="tile" href="#fun"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.600 7h16.800v3.200a1.900 1.900 0 0 0 0 3.600V17H3.600v-3.200a1.900 1.900 0 0 0 0-3.600z"/><path d="M14.600 7.200v1.600M14.600 11.200v1.600M14.600 15.200v1.600"/></svg></span><span class="lbl tile-label" data-es="Paseos y diversión" data-en="Outings and fun">Paseos y diversión</span></a><a class="tile" href="#nature"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.800 19 6.400-10.800L13 14.400l2.200-3.200L21.200 19z"/><circle cx="16.800" cy="6.200" r="1.900"/></svg></span><span class="lbl tile-label" data-es="Naturaleza y aventura" data-en="Nature and adventure">Naturaleza y aventura</span></a><a class="tile" href="#beaches"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.200v9M4.600 10.600a7.600 7.600 0 0 1 14.800 0z"/><path d="M2.800 16.600c1.600 0 1.600 1 3.100 1s1.500-1 3-1 1.600 1 3.100 1 1.500-1 3-1 1.600 1 3.100 1 1.500-1 3.100-1M2.800 20.200c1.600 0 1.600 1 3.100 1s1.500-1 3-1 1.600 1 3.100 1 1.500-1 3-1 1.600 1 3.100 1 1.500-1 3.100-1"/></svg></span><span class="lbl tile-label" data-es="Playas" data-en="Beaches">Playas</span></a><a class="tile" href="#events"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect height="15.5" rx="2.6" width="16" x="4" y="5"></rect><path d="M8.2 3v4M15.8 3v4M4 10h16"></path><g fill="currentColor" stroke="none"><circle cx="8.3" cy="13.4" r=".9"></circle><circle cx="12" cy="13.4" r=".9"></circle><circle cx="15.7" cy="13.4" r=".9"></circle><circle cx="8.3" cy="16.9" r=".9"></circle><circle cx="12" cy="16.9" r=".9"></circle><circle cx="15.7" cy="16.9" r=".9"></circle></g></svg></span><span class="lbl tile-label" data-es="Eventos" data-en="Events">Eventos</span></a><a class="tile" href="#gas"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V5.600A1.600 1.600 0 0 1 6.600 4h5.800A1.600 1.600 0 0 1 14 5.600V20M3.600 20h11.800M7.600 7.200h3.800v3.200H7.600z"/><path d="M14 12.400h1.600a1.400 1.400 0 0 1 1.400 1.400v2.400a1.500 1.500 0 0 0 3 0V9.400L17.200 6.600"/></svg></span><span class="lbl tile-label" data-es="Gasolineras" data-en="Gas stations">Gasolineras</span></a><a class="tile" href="#pharmacy"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.200v7.600M8.200 12h7.600"/></svg></span><span class="lbl tile-label" data-es="Farmacias" data-en="Pharmacies">Farmacias</span></a><a class="tile sos" href="#emergency"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4.2c0-.5.4-.9.9-.9h2.6l1.5 3.9-1.9 1.3a11.2 11.2 0 0 0 5.4 5.4l1.3-1.9 3.9 1.5v2.6c0 .5-.4.9-.9.9A14.6 14.6 0 0 1 5.2 4.2z"></path></svg></span><span class="lbl tile-label" data-es="Emergencias" data-en="Emergencies">Emergencias</span></a><a class="tile" href="#faq"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.400"/><path d="M9.600 9.800a2.500 2.500 0 1 1 3.700 2.200c-.8.500-1.300 1-1.300 1.900"/><circle cx="12" cy="16.600" r=".6" fill="currentColor"/></svg></span><span class="lbl tile-label" data-es="Preguntas" data-en="Questions">Preguntas</span></a><a class="tile" href="#links"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.800a3.800 3.800 0 0 0 5.400 0l3-3a3.800 3.800 0 0 0-5.400-5.400l-1 1"/><path d="M14 10.200a3.800 3.800 0 0 0-5.400 0l-3 3a3.800 3.800 0 0 0 5.400 5.400l1-1"/></svg></span><span class="lbl tile-label" data-es="Links útiles" data-en="Useful links">Links útiles</span></a><a class="tile" href="#review"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.800 2.500 5.200 5.700.8-4.100 4 1 5.600L12 16.700l-5.100 2.700 1-5.600-4.100-4 5.700-.8z"/></svg></span><span class="lbl tile-label" data-es="Reseña" data-en="Review">Reseña</span></a><a class="tile" href="https://wa.me/17875310123" target="_blank" rel="noopener noreferrer"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4.200a8.200 8.200 0 1 1 3.100 3z"/><path d="M9.200 8.600c-.3 3.200 3 6.300 6 6l.6-1.600-2-1-.9.900c-1-.4-1.700-1.200-2.100-2.100l.9-.9-.9-1.900z"/></svg></span><span class="tile-label">WhatsApp</span></a></nav>
 <p class="bye"><span class="lbl " data-es="Que disfruten la estadía" data-en="Enjoy your stay">Que disfruten la estadía</span><small>∞ Infinity House</small></p></section><section class="screen" id="s-hosts" data-screen="hosts" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 19.6c0-3.6 2.7-5.8 6.2-5.8s6.2 2.2 6.2 5.8"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 6M17.6 14.4c2.2.7 3.6 2.6 3.6 5.2"/></svg></span><h2 class="lbl s-title" data-es="Tus anfitriones" data-en="Your hosts">Tus anfitriones</h2></div><div class="cards"><div class="card">
 <div class="card-top"><img alt="Loly Figueroa" class="host-photo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEsASwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2NZhjrSSXKgdaqsrVUutwU9a8/Q79SW61BVz81UX1UA4zWRqJmOcZrIl+0Z71m5lqLO50vURLLgNXVWjboga8y8Mib7R8xPWvSdMz5I+ldNF3Rz1lZlfVvuEVzqj98frXR6sPlNc4P9dRU3JjsaNuOKsrVe25UVaWshi44py8UD0pwFAgxTh0pKO1NALSmq11e21sm6aVEX1Y4qhLr+nDhbmMn03CgdjXzilDAdSK858efESw0LTlZJUadyQBnkYrxbWPjN4pivCbOYIucrvXPH0NNJvYpQZ9YdeQaUCvk62+OfjZZFfdaMncNGOfyrtvC37QaNiLxDpIT1mtnyPxU1XKxcjPfO9JWB4V8ZeHfE0KyaVqcErkcxFwHH1U810JHFFiWNpDSmkNMBAOau2/3apgc1ct+lCEyylW7fqKqJVuDtWkDORO3Smr96nHpTV61qyC1HVmOq0VWUqkJkoopO1O7VYiKSmrwwpz0i4zUsZetzkVMTUMIwKlzQI8nwrDiopoFI6VmW18SOauC8BWvOSO/nKN3apzwKzJ7VM9BWvcyhhnNZdzJ1o9ncpVbFnR4VSUYrtrABYQPauJ0Z8zAe9dtYH90K2pR5UY1ZcxW1f7hrmwf35+tdHq/KGuaQfvz9aVTcUdjVtulWR2qG3HyirC1kwFHFLmgdaJGVELsQAOpNNAJJIkaF3YKB1Jrxz4nfGiz0Z5dO0JY7q6XKtKTlEP9TXO/HP4qCfzfD/h+4YICVuLhD971Vf8a8BmmLOWc59zW0KfVlJHUa5408Razetc3uq3DenzYUfQDpUGn+IbuCQyNfTsfXca5G5usHavNVrm4mIUKzAd+OlXKCaLjOzOq8R+JLjUruNnkL7AFwe4FYs129wTNMSDnGDUNvDNKyOqszfTFdTbeF59ZjQxW7Qvj5uOD71F1A0SlPY5FrlnYhWZgPfAqaGcouB5ZJ9ZCa7Nfhdql1HmJXjVfUdazdQ+GfiKGMvb2hbHB45pqtTfUTo1VrYxINUlhmV4ZHtpVOVZWPX6jpXq/wAPPjr4j0BobPV5P7Tss4xO3zgf7L/45rxq+0zU9NmMN/Zyxn3GDURlMSiOYZQ9Ce1W0mjO/Rn6A+B/GOh+L9NF3pNyGcAebA/EkZ9x/XpXQkGvgDwR4s1PwrrlvqFhdPGUbCnOQR3VvUGvtf4Y+NbDxt4eS+t9sd1GAtxBnlW9R7GsmrMlx0ujqUHNWoelQIKsJSIZPHV2CqUVXoOgrSG5nIlNNXrTj0pEPzVqyCxDVuMVWh61aQcVURMWlJOKKQ1ZIxjRFy1I1EZw1JjNCIcUp602BuKk/GlcDxibTxGCQKzbktEeK6+a2ZlwRWNqOlyODtFeVFtHoyimc6132JqrPNu5q7caNcbsgGo/7GuPQ10RdzJok0F83A+tegaeP3I+lcZomlyxTZbPWu2sUKRAGtomcilq3CGucjOZj9a6XV/uGubjA88/WsqhUdjWt/uAVYUVXt+FqynNZjHjCjJrwf8AaH+JZs45fDOizhZmGLqVG5Uf3R6H1r0T4u+LYfCfhWe58wC4cbIVzyWPSvi/Ur2fUdRluZ5CzuxdyT1JNa0oXdxpWVyG5nZsuxJY1m3FyBw2T7CrN66KACeazm/eTAIu8ngAV0iZagWSVl8ldxY8V33hD4a6zqu2e4t3jQ8gstdN8Hvhwb61W9v1KEEMp219H6HowggjXjagwOK8zFY3k92J6eFwPMuaZ5N4U+EmNgvjGsQ/ur8xr1DTPBel2lsscNuqgd8V1FvaKOK0IYAF6V5kq06m7PSjThS2Rza6JCkYVYlwPaq8+kxYOIV/Kuw8kEYxUE0CgdKzcWWqiPKPGPgPT9btHjltkLkHDFeQa+b/AIjfDfUvDpaZY3mtDzwM7K+3ZrdCCMVjazodpfW7wTxJIjDBDDNdGHxU6Tt0MMRhoVl5n5/QBoyYpBuQDI9cV6N8DfHUnhDxZC08rPZT4jcA4+Ung/Uf41d+Pnw4l8K3o1bTwTYyMeMfcPUj6V5OJdjrLGflzkex9K9uMo1YcyPDnF0pcsj9KbCeG8tIrqBw8Uqh0YdwatLxXhH7LXj4atpI8P38xaeJcwlj1Hp/n0r3ioRjONmTRDmr1vVGGr0FaQMpEx6UxfvU5jxSJ61qyC1BVtOlVbcVbFXETAUYooqiSNxzSKOac3WlHUVLKRbt/u1LUcPSnmkhHMy2yegqpJbJ6Ckl1OP+8KrS6lGT1rgTidrTHNZRE8gUn9nwnsKhOpRj+IUw6mnZq1TRLTLIs40PAFSBQowKonU09RTDqSf3hVqSIaY3V/umucj/ANefrWjqN8Hzg1QtvmkyKym7suKsjUgHy1JJIsUTSMQAoyTTIR8orhvjh4jOg+D5lhk2zzqVGDyF71I4q7seBfHnxe/iLxRLDFIWs7MlU54LeteVtMsMZZjyeau6tKzRNNITmQlzXNXM5kk5PArrgrIc3Zjr6Zm+dm5Y9B6V2vwp8NTa3fo6w5jQg5PQVwcaedIgPOTX0/8AADTYoLJQQoZgOKwxdR06baNsFTVSrrseueENKSxsIYEXAAGfeu1tYgEAxWfpsCrGMDgVrW4wBXz27uz6Buy0LEMIAyashRt6VHGcipd3HTNbwSRzSbbGIBuIps6A8CnDIOfWkxvzk4oa0BPW5RkXmoig5zV6aMKCWIArI1DW9Hsm2XGoW6MexcZrFwdzZSVjC+I3hy38ReFrzTpUVt6HbkdD2r4S8S6JJo2q3No3RXIKkcjmv0EsdZ0jUmeK0voZmA+6rc18pftPeHTp3ih9RgTbHcguCBwSOor0sBUcXyM87HU+Zcy6HD/CHXZdA8W2lwJCgVxu5xx6/wBfwr730W+TUdMt7yMgrKgbivzg0y4EsiSIMSQHcR6r3r7Z/Z48QLqvgyG1Mm6S1Gw5Pbt+mK9CatK55r1h6HrMFXoOlZ0B9K0LfpVQOeRO3SmR9acelCcGtWQW7fpVrtVaDpVmriJhQaKSmSNbrSp94UjUKfmqWUi9H0zT6hiPFSUkI8lmWbPU1UkWfPU1tuF9KruFz0rwYp9z120Yx8/3phE/qa1zGp7U0xL6VskzNtGOwuPU0gW57k1s+UvpS+UvpWiTIbRj+RK5Gc1oWVvtxmrQiX0qVFx2rRIhsUAAfSvmP9o/X2v9Z+wJIDGgzgH8AP5n8a+i/FN+um6FdXJbDCMgc+1fGHi2/bUtdluXOfNm4/3RWtNXkXBWTZzPiT5LVgOipgVyo5BrqfFHzaeX5HAP5tXKR5OeeK6ktDCq/eL+jJ5l6iqOhr6p+BVs5s1mH3QvWvlzw6QdQjRRhmbFfYXwfsjaeG4WYDLjNcOYStTO7LleR6tppBjGa0kXAyTgCuSm1pbCFUSJp7qU4hiTqx/wrKl0nxxr9yxuNTj0u0z9wE5P4D+pryKdJzPXqVFE9GW9sk4kuoEx13OBUUuv6Mh2LqNqzZwcSCvLdT+GMLAyXPiC4mfq21f/AK9ZMfge0gk3JLeyKhzkEZrqcIQW5guaTvY91SaOaFZYmDIRkEHrWbqeoizhlkAyVUkD1xXL+GtZMcUVkS2xAFAbrxWn4kLfZC4UkFc1ySqdjpjStueR614t8Y+Jr+S1gL2VoCQGB2jH1rR8PeBIJ28/VL6eY4ydhwPzPWty+tbGw0aTVdXmESIu/J6Io74rzbVvi3BbQo1joerT2kjbYrppSivzjI7HpXdCNSUfdRySdKD99nr2l+FPDVqP3MbrJn7/AJh3Vyn7QPhWTWPAF5Iv7+eyX7RA4HzMF6g++3NcafiXDBqIs5nubK4TBktr1QrEf7Ljj8+vrXrXhTWbbxBorIcyxyrgFh17EVlJTpNSkafu6kbQZ8AWMzQX6sOBuwR7V9I/speIVt/Eg0tn/d3kZQDtvXkfoDXjXxm8LSeFPHl9YKm2EyF4iO6nkfpir/wZ1ltN8RWl0pIMEySHnsDz+lexJqcOZHhQTjJwZ+gls3atO3PSsbTplmgimUgq6hgR3zWvbnIogYSLLdKSPrQelEZ5rVkF636VZqtb1Z7VaJYgoNBoPSmIjahSM0jimr1qWUi7D0qcHioIBkVMAcUEnmLvmoj1oJpM14kT1WGMmlApB1pwNaozYYxRilNFaJEMAOKctIKUcAmqEeZ/tAasLPwxJbIxDOuOD69f0H618p3D7r+MHtzXvH7Rl7uMUZcguSwX2zgfyrwObP8AaqD6CuiijZ6RRT8WOBZGMDstcmjBQeOTXS+Kn3W+3PIIrmQcdq6DjqfEbPg/59ftlwD8wxX2z4QXydIghVQNqDj8K+NPhtbCbxbY/wAQEikj8a+0NNbZboVHUV5GZPWKPYyqN4yZq6bttb+bUpdpYJsj/wBkd/1rm9f+IphneCJkBBOWLbVUepPYVs3ME9zbGGNTz1ORXCa18M7HUyRqVzdojtlkST5T9e9clFx+0zvqKS+FamTqvxmt2M9vp1vLqU0I+cmUQxE+wPLV0HhT4gagbXT7iXQVMN4u9VtJBMyg9mXqDVaw+HPhDTGzHZ3Ny/QgoWz+ldl4b8PPCoS1sFsLMHPT5mronUoqOhzwjXlL3mbQjgJS7WMozbWwRgjPYiugmUXdgVA4xWVcwbAq9FHAra06NhbgdsV5jfNK56CXLE898V6E2txw28zzBLZiyxLgozZ4LA/ex2B4rgLv4Z6FbjbNLewlGyu7OAM5xjpivd7+1CyGZFG7uPWmW9zZTOLe5UK56buhrop4qpFcpzzwtOb5jx/TfBPhqfUftj2kuqXjkFprgF/58AV6Vo2mR2UIEUKRgDAVRwPpXRLZW0f3EXHbFMZE6Coq1pz3Lp0YR2R81/tfaVAkNhrflq0pBjJ9cY/oa+ffCVwYbx5Rxgjp9a+pv2trEy/Dh7gr/wAe1yjA+zcfzxXyl4cODN64GK9nAy5qOp42NjyYhWP0D+EOqDVfAelXO7LLCI257rxXe2xyBXhf7K+p/afCM9mzgmGXIHoCB/8AXr3G1PSt6Zw11aTLp6UR9aQHilQfNWxgXrY1ZzVW37VZFXElgDSk0lJVMQxyaavJpWpYxlhUMpFy3HFWBUcKfLUmKEI8nJ5oHNMJpVPNeMkem2SUCkB5pwrVIzYUUGitESO7Uydv9Hc+xp38NV9Tfy9PmcdlNMEfM3x+vRN4kEW7cAwC89AP8mvJZGzqaNnhg39K7X4uXfneL5sNkbumelefXU2y6Rh1Eh/nXVS0RpU2KXiD55pFH8LkfpVGz0u4lQSBVbIzt7mta8h+13Mki9dqvj9D/St/QYV+12YKDa3ykepFVVk4q6M6dNTlZlPwAhtNdgmRAuK+pdD1BZLKM5ycCvDNV0X7Nfx3Fum1QAzKBwPpXr3hlD/ZcL852jNePj5c9me1l0PZ80T0XSG3xqwPJroraKNlA2c+tcp4fcLEoJ5FdXp8g2g/nXmJ9D0pQsrlpLCLOSoP1qprV9Dp1uVQBnPAFaMlzGkBP8WOK43UoZNRvy2Tsj5I9TVysrJGdOLlrIs2s4ubbzpJRzzyauaf4ht4mMbKGC8ZBrmL/SZpF2JO8UfdR3/Gobbw/bW6BrdDG2ckr3PvSira3Lkk9zpvEPiW1trU3LZK5xtUbmJ9AB1rB/tQ65ChtYmhZGyCwwant9C81Q8hY47Gr9lZQ2rbUG2pkwikiLSdXubaX7Ld5z2JPBrdW5jfnIrnPECIYSVIBXkEdqq6PqhkHlMfmXis23Y1smV/jppn9s/C7XbRUMjm0d0Uddy/MMflXw1oZ23O314NfoK5E8QilG5G4Yeor4P8R6adB8f6rpRIK295JGv03HH6Yr2ssqXi4nhZnTtUjL5H0N+yHqKjULmyLcyQ5H1U/wD16+o7U4xXxb+zJf8A2H4gWsO7AllaMj/eH/6q+0YOtehFWbPKr62ZeU8U6PrUanipU61scxbg7VZBqtDVgdKtEsf1oI4oWlIqhETUsP3hTXp0X3qhlI04elPOM1DCx208mhA2eR5zTlFNFPFeQj0WOJpRTRS54rREMWnDpTO9KatEg3TFUPEMnlaNcP6RnH5VeY9KxPG0wh0N8nh/l/SmOO58c+PLgz+JLiRj/HXJ6lwyyf7QNdH4yP8AxNbgjqZDXO6pzZZHVTiuqPQufUkjZk1KI5wr5U/jW7os5/tG1GRxMPzrnpHD2kMw6jGfwq5pc6jUEjdiA7ABvQ9qU9Y2FT0nc9y1aKCe2DwgFsc4PQV3HhxFGmRqR1WvM/DhW+gmivELsqAq6cdK9B8NzFbCJSeV4INeJitUj3sLu2dhp37tfSt20usJ1rCiOI1YdxWha4dOOtecz0CzqOprDE2W6CqOh6lHLIVJByctVDXbO4lHyH1x9a8/udb1XS2W2t7JlmdlG+T5V5OMg98VtRpyqPTczqSUdz2a5vLGJd0zoo9D1NUV1uw3kERqueC5/pWT4X8EXGoXcU2u6q5ikBB8l8YJGVI9j6V3+kfD/wANxiylaIT+W22XzGLLKe3X37V6NLDxj8Suzmni8PBb3OFvvELyyGK1KxpjnYMk1Ql1DVFglnhtLyVI0DFyMDBOAeevNexPB4O8P6rJOG06ylliwIyVB4PJA69xXn3xT8X30Gg3Vh4Y8OTtIFMK3VwnlwryCCB1bjOOnNbunHaKRP8AaSatCB5honizVPEUgtVsXXezAkkZUDPJ/Ku28PWJCq0n+sUYY1g/B3w7NpNgjXspnuRH+9kI+8x5NdtFEsdzI3QHmvMxajGVonYlJW5t7E0IwQOuK+MPi3p0lz8X/EU+nslyFvWZ40PzpjGfl6kfSvsu4uIbW2lupXCxxIXdj2AGTXwLrGt3N94yv9fhleKee8kuY3U4KksSK6ssjJ8zR5GaTiuVPud58Mb8WPj22njbb5U0b5+h5r73s3EkEcqnIZQQfXNfC09lYXGl+GviBpQ8ttRuZLLVLZeFhu4wG3L6LIpDY7HNfa3gK4+1+EtNlzk/Z1BP0GK9OnPmZ5FZe6mdApqVDzUS8VInUVuchchq0tVITVpTxWkSWPFOpoNLnmmIjk60sfUUklIh5qWUi9CeKkJqGA8VJmhEs8nBp2axf7VjBxuq7a3ayDOa8OFSMtj1Wi8WAHNNMyDgkVQ1G7WJCc1zMuuj7V5YbvVSrKG5mztg4bkUu6snSroyoDnrWnnIrog+ZXJY7PNcn8TJymgzHuilgK6jdzXn/wAX7sQ6DdMWwCmAfxrRDh8R8reLXL6hcNnJ8w/zrDb95bSr6jdWnrMglmmbI5bNZNu2Co7HKH8a3RpNahp5D6XJE33kNREttQhsHpn0IpmnyeXNNCerDFXtFtTeXlzbrhm8iSZAf9lST/KnJ2VzKOtj234PXMGq6SJyyLEjbZCTydvt+Rrc8Na5Y3mralY28u5recqw+vP+fpXzGNR1HTJ5Fsb24tRJ94RuVz+Vbfw08ST6R4jiE8zGG4Oxix6Eng/mf1riq4NtNpndSzBRlGLR9gaRdrLbhGb5l4rZt5PLfk8GvONJ1NgEnVsgjnFdnpt8lxGvzZrw6kHFnv05qSOgeB7go0bjbn5h7UXeh2F/ZNa3cCSoxzhh0PqKbZ3AiwM8VqxsMCQcg0UpOL0FM82vvAbafepPBqGqNErKyp9rcqu37uATxjJx9a6/QJtMtYo4DpHnMjMR5tyzcn2PGc966Lh05AOaaml20rbjHtPtXqU8ZfSaMuWja0o/c2ivFdmwUPaafY2x8vYzbdzY9c1hajLc6zebZJWuBkeyj3wOK6aTQ7eZsyrJJ/vMTmp4bCC1XZFEsajsBTnikl7qKpSo0neMdTLtLJLO3WJAM9zUVyNkbMa2JIwTXP6/cLBkbgABkkntXlybm22Pm6s8p/aR8Wjw/wDD+fT4ZMXmq5towDyE/jb8uPxr5GgH75Qa7P42eK7jxX47u7ht6WtoTb2sbdlU8tj1JyfyrmdE0rUtXv47bS7Ka7nP8Ea5wPU+lfQ4Oj7Gkk92fL46v7as30R7B4G0W/k+Bms6k6QwWEV5BfRSOwZndZGiKqBypIYdeuK+sPgfcC48B2W1i2B3r5J8aavpNh8OfD/hvSpJBcGQfbEOQPlOSfcFsn8K+m/2cbvz/CFtGSMhOlOMeSp6tlVU3S1Vmrf19x6rg5p60Ypyiuk88nh7VaU1WgFWVrSImPBNFFOAzTJInpq5zUsi4pij5qllIuW6kirHln0p1mg2irJUUXCx8hw3Mzy5LnArfstR8pBl+1cfFdqG+8BT575RGdrc18ZQny6nptnSarrAkXaGrM063Nxc+b15rmUuJHuPmbjNdr4Z2Haa6ov2ktTPc6zR4vLjGe1aZbAqrbldgxUueK9WmrKwmLLJtQtXifx+1oGzj0yNvmHzze3oK9Z16/SwsZbmRwqxjjPrXyl8WPEQ1DWZWjkJjUn5u7t3P0rZF01bU4XUpgs5TdnORWcJCFPqDmoLu4LTbx2PFKZAGz2PNbpEyldhcOYr1Zl6OARVq3ne3vEuonKGN+o/usKoy/PBj+KI/pT4JN8W0nj7h+h6VW6M72Zt6po1xf2ZutOtZLiWBGkmWFS22MDO4gdABnNctlmYEZyPSvSfhp4ji8PXq3l6JmtXQw3SxH5tuMEgHgnBPXsSKZL4Gvbmwutb0WCKTSpbkIkpPyxkjdjvgAHoeay9ryNxa9DSdB1I+0j03O++GmuLqGnW8c5Ado1Yc98YP6g16DaXUthIG5MZryzVXi8P+NNP0q4ubQ+fZI6tAACh4Cg/XBNek6VcfaIBFMBvArzcXR5ZWPVwdfngrM7TS9TjmQfNx/KtS21PyJArtmM156plspd0Zyh6ituyuhPFgnt+VebKnyu56Sqc2jPSNNvI5xjcCK2ICAQARXlVpe3VlKGQl4u4FdXpXiOCeMI74I6ZPNNSsJxudyCuwHjmqU8iFyC4GKxG1XgfOMeuapXerRplnmA+h61cqqZMKDWrN6WWNI2ckYxXzh+0x47u9K0n7FpkgSa9kMbv3SMDnHuelen61rzSwtHEzBccnPavn/4wWw1S4hS4XcGY4PdfSrwzippy2OfGycKT5XqcHZ6t4U1mO1TX4pYJYogjyqnLEd8jH616P4e+JXw88I+AH07TdNkudRZ2UxpHtMndXeX0B7cnivE/Eeh3mi3KpcKTFIMxyAcN/wDXrORcwsfQ17kqFPERTvp5Hz8cQ4xceVX79TpdYv5tU1OK/uWTzbh/MYIu1V9gOwFfUP7NPiNYLeG2d/lAxjNfJRfd9ix2TH616X8O/EM+kXqGJjwcEZ61liYtQXJ0OvDtSclPqfoDG6yxh1OQRkU8LXC/DfxbbappNsGkBZ1HXsfSu9TDAEHiuqjVVSN0efVpOnKzHxcEVYU1AlSit0YMlHSnIeajBp60xBKaYp+YUstMj5cVDKRsWRyoqyarWg+UVZzSQz4VlVy3BNNZ2QfMTTtPmEw5qe6ti68CvhYyadjubKkU26QbfWus0K9MYUVz2maYzyCuu07R2Cg45r0aMW9RpHT6fqAKDJrRe+ijgaV2CqoyTXOJayxDpWZ4ivktolgll2MRuck8Ig6mvRpzewWuct8U/ErzW0krsUs1JWCPvM/qfYV84a1O9xeSZbcSSSa9D+ImutrN9LJApjtYF2Iv91f8TXnM6FUZ8ct+ldsC5KysYVxwx9M4FCHci/lT7jaXKg1FHkEoeCeldK2OR/ESK5Ugnt8rUJ+7lKt9xuM/1qMk5IPfrRksm08kdKYXNvS5AzPC/wB5hgj3Hei01vXdPX+xoNWu4LB5fnhWQhOT1xWda3AR45udynDVd1qLzES5j5DDBx/OolFPRl3bV0z2eTwVY+IfDST6ajrqkOGWRjlt+M5J7g1peBdTluoH0vUVNtq1nwyt1I7EeorA+Cvid5rVYJHdpojsl9SvYmvUPFHhOLxNFb3+jFbbU7f51mXgH1VvUH9K+ZniZUKrp1np37G2Fq+yl5DYJfNBjlGGHakDvbPxnGaqWMlw6GK7haC8hO2VGGCp/qPer64kTDdq2dj3Y+8k0WYtROACaV7mMndkq3qDiqX2fn2NNkt3PAzWLijZNlyXUJwMJdNilimdxueRnPuaz4bCVpBnOK2LSywQCKh2Rorsjky0Z5615l8SWjTVdPgYf61yufQ16zPEqrtC15r47szdz+ZGgMlu4dD6EVpSd2ceNhzU2kQXfheDXvD8umXygSIuYpMcg44IrwDV9PudJ1K5026QrLE20+47Gvq3wjGNTtoXU4bb1rgP2g/A7myGuWsObiAfvdo++nr+FXluO9nW9lN6P8z5qcbaniMOQkB9D/Wup0V2W9c8gA5FcranckeezYroYJsOo6Fh/SvopxujelKx798K/Gdnb6RJbXMypKh3RE9d3pX0h8NtfXXNDjnEgYjg85NfAWjXro5Ctg/w/WvUPhn8S9T0JwqSgKzfMvY1xOboO9ro2qU/arRn25HyKlxxXmvgT4n6bq0CLdOElPoa9Gs7q3u4RLbyK6n0NdmHxNKsvcev4nnVKcoPUlp602lBrqMhJelMjPzillPFRqfmFZyKRt2h+UVZ4qlZONoq4GpIZ8G6fiB8E9K1xcqUrEff52MGrCiQp0NfGOlrc9CUbHTaHNGZR0613+mlHiGAOleSaQ8ouVANem+HXYwjce1d+GkNO5sXAijhZ34AGSa8K+Jeuvdyy29mMvO/J9FHQf59a9J+Juuf2doj20MgSedSAT/Cvc14tPNDZ2n9pzsXnk4gjP8A6Ea9GnG+ppFdTkvEgMPlWCEjA3Tepb3rm9XZIYdowWPXFa+pXCK7uXDTSnJYms620y4vZvkTGf45TtWulWirsmb7HNJbySSYKkknipZ9PnjQvINgXs3Wu60/w1qdsDPDPZlv4T5gVvwzS3GmQcR31wYZ2OSxUPn8c1DxUb6HO4HnTDeMj7386jHB54rpNd8P3Fs7XMSvJbgj97twKw7mIxvtfGSOoPWumFSM1oZtEIG1sn7p61s6ZJuhe0f5jjKZ71jY2/KeV/lVi2naMqrH7pyjf0qmEXZnUeC7qbQdWi1mBswLII5k/wBk/wD6jX1t4Ekt1tre4t5A8NwgdGHoe1fGttcpBN5+C9vL8si/3TX0F+z54nimtT4bu5Qrx/NasT1H92vnM8w7lH2i6fkXY9f8TeG4tQYX9uBHdqvyt/eH90/54rkfsm9iqqY5UOGRuMGvTdJmEtuY3wSvBrF8TaMzMb6zXM6D51H8a/414WDxjg/Zzeh6WCxKg+SexyMUDA7XXn3q5HZKedpBqa1ZZkVhggmtS2hUnG2vUkz3lEoQWKnHFWhZBe1aaRIo6Uk2AvGMVAHP6qohhYg84rjLiwM4eQ87jXZa0GkBUDIqCGx/0cfL0FVB2MKkbnLfDVjbajeafINqxPuT/dNeia1pMWqaTJDIgYMpGCOorgrCJrLx1GAPlniKn6jmvVtNUNCAR2ry8enCtzLrqfPYmnyzaPhvx34Zn8KeLbnTZEIhdvNtyR1XPSqF0fLlt2BzkV9PftGeB/7a8PHVbOHN5YnzFwOSvcV8vXxJjj4wVOcHtX2GWYxYqgm91ucsdNCzHN5N0jdFb9K0bW5S3vNkh+SU5BHb3rDvZAUWUf3hU5YzW6yjkpxXZOFzeM7bHpmhalfaK0U4kaa2Y/eH8Ne+fDfxxcIY3ScuhxkZr5s+G+rQzs2k35DRzf6snsa7vw7NJoOsm2ZiYi3HutfP4uDhPTSS6mnMpKzPs7RtSg1O0WaJhkjkelXuleUfDvVngSOUMWjJ2nmvVonWWJZEOQwzXsZXj/rUHGXxR3/zPOq0+RjJTxUY60+WmCvQkQjRsnwKvCQVl2uauA0JE3sfJS+HsvuK0+XQ9q8LXbpEoXkCopoUbqBXgxpJo9abscVY6R5dwG2966+1khsbB55mCIi5JoECDtXCfFLxE0Bg8PaeDLf3BASNeTknAz+NaRpKOxENziviP4ibUPEHkxq9wzEfukGSfRQBRo/ws8f+LbhJry2XR7E9Jbk4IX/ZT7x/HFev/C7wLZeHLcXV7Gl1qso3XFy4yc/3VPYD9a9FWX0NeTic5cG40V8yp1OiPJNE+APhOzt1OpS32pXA6sX8tfwA/wAal1P4JeEphmxW90+UdGjnY/zr1xJAR7VIVVlwQDXkyzHEt3c2Z3PnzVvhX4o04BtI1yO/jQcRXUKlsfXvWJeaJr4DR6l4Q0+6wMFoSUb8j/jX0pJAoJ4BFVp7NX5YAj2q4ZnUXxJP8PyBHx54o06GwtWkgstW07OVliuLctEf+BAmvMdUjtwzKmQ3UdcfrX37qGjWs8TxNErK4wQwzXlPjX4L6LqavLDALebna8Xy/p0r18HnNOLtUTQpRufJEbj7r9Ke8ZVc/eXsR2rr/iD8O9b8KzPLLC0tuD99R29SK5CGQrw3Kfyr6anVhVjzwd0YLR2ZNZymNijco4wwPQiu4+Ht3JaarHJHIQ8OHjYdRg1wpQZ4Pyn9K2PDV5NbahEecqevqKyxNP2lNo1ifbfgbWk1SzjuSQGcBWI7nFdYiEsSeRXjfwivojbCJGDRTFcDuh9K9is2IwD1r86xNP2dRoexyXibTv7Ov1vrdMQzN+8UdFb1/GrVkVZQQeorqL2COaFldAysOQa50WhspSoU+UzcGvQwWI51yS3R7mAxXPH2ct0LMcDioDl/l71eaMEcc0QWw3ZIrvaZ6N0ZNxZZYEjpThCAAMVtSRDviqdxHg5AxihKwrXOL8QWJg1OxvwOY5wD9Dwa73SnDxqRXN+KU36Y7p99MMPwOa2dEMclvG6jblQfl4rz8yV1FnjZjC0kzYu7eK5t2ikUMrDBB7ivjX43eD5fDPie58mM/Y5XLxHtg9q+zocgY3bh79a4H4y+EYfEWgTDCi4RSY89SaWU414Wtrs9zy2rnxXI26Ex56jj6irWiuHZoH6MOKNb0+exuJraVCskT4IPY1DYsA8cy8EHaw9K+9upK6FHRl+F5LC/R1JXYwINeyJdJrPhWPWIiBNa4EoHX3ryOdVnj5++v6itjwfrcunLcWrtm3uIyjqe/oa4cZQ9rFSW6NUuh9U/Ba6/tDwvIS+Tvwp9wK9l8H3hnszA/wB9K8B+ALmPwbA5ypdi4/OvZvDVz5OqoRwkvB+tfN4PEfV8w8m7MyqrmidjKKj28VYlXmgJxX3DOREtovHSrOw060i+UVbEYxTuKx8+suFqpKeoq7KwxWfOwz6V4VN6HqzRkeLdcg0HRLjULg8Rr8gz95uw/OuH+B+hXuu67c+M9aVmZmItiw/iPVh7AcD6mm/FEza74h0nw1CGMUj+bLj0BwM/ia9p8N6db6ZpdvY26qkcMYRQPQVx5piXSo8q3l+Rnsi2E2gKvGKQrIDxVraD0pVUZzXyrZmV0mkQ4YVcguA3HemNGD2qIpsPFQwL+QV9aY691/EVDBLk4NWMipY7leSLLbl5XFQSxKylWGQavMdvP8PemSR5GVqky0zgPiB4dt9U0maGeIP8pA47EV8X+KvDl/ol7eLNCRFbz+WT6A52n6HFfoJPCrqysM5rxr4u+ENMDXuo36H7DdWht7kqvMZBBjk/A/zr3MpzB4eXI9mZ1I9T5JKvCEY8xyDKk9D7VctJOVeP7ynOM9K1LTTBNZXmlPKsksBZoSO+PT61gIstvIAylW9xwa+wjNTuiU2me7fCDWmjuIp0JZ0IEkfYr/iOtfTej3S3VtFKpBYj5h6GvhrwH4ik0LV4ryMgxniRG5GPavozwr8UdAWGM2i3E93JgNBEnGfqeBXyWcYCaqc0FoaPa57eMlaqXVus0MkTdSdwrybx18S/F2nWcVxpWi29vbOcPNLulZB64GBXefC2bUNR8IWmr6rdG4urvdJuHACbiFAGeOBXjOhOlFVGyYVbS93cuW8TxtsbII9athVU571caJXLhl+lUJ1kgcBlJU9Gr1cPi41VZ7n0GGxca2j0Y6baDnFVLpdwJ9KllkwmSRUEjjbmups7kjF1dN9pKOnymrnhKZbjRreVeDsAP1FV9TG+Fx7Gqnw5mJsZbZ/vQzuuPbOf61xY6N6N+zPNzKF4JnaQAgUXFvDcq0dxGsikdCKkjHAxTz0rxTxDxf4k/AzTdfuJb7RtRksLyT76TDfG39R+tfO3j3wHr/gLVIbbXIYxBdZ8ieJ9ySY649COODX3awFfI37V/ic6x49XRreTdbaNGEIHTzWwX/IYH4V9NkeOxNSqqLd42FLQ8288psLH2/wqO4l2MJlI6/MPQ1FHtubMr1IHH4VDbOXx0LKP++hX1Vh3Pqn9n3W4NS8KR2i4WW1O1h7djXs+lysHT1Ugg18d/BLXm0bxVCokIiuMRuvY+lfW+k3KyIjqeDXw+aUHQxLktnqU+56vE6zW8co6MoNSJjisjw9c+Zp4TOdnT6VppJyK+4w9ZVqUai6o4WrOxtWwwgqSoLSQMg5qfj1rYD5tku0xyaqz3CMPvVyz6lIT1NQS6lIqk5NeFT0R601qR6Z5UnxetkcBjIm1DnoFUsf5CvXkVg3FeGfDiC41r4vf2mjOsGm2ruxP8TP8gH8/yr3eNt6ivEzid6qS6IwmtR8TN3qVTTFqVQCM4rxWzMcuDQygjNJtpVbHBqGBCQVPANSI59aV8HtUJODzSEywHwaWKQK3lk8dqr7qjuGIj3jqvNA7l6RRjIrK1vTIdRsJbS4jV45VKspGcg9a0LOYSxjkGpSnNVF2dyr3R8b/ABO8FS+EvEPniJmtd+A4HVCePxHSuc1nw4l1FvhYgSDch6jNfXvxI8MW/iHRpYHjUyAHYSP0r57t9Nk0e8k0XUVPlls20j+o6off09a+mwmPlUgtfeRLieJSwSW9w1vMhjnibDD1rsfAdxPFfxzWrfvk5CZwT9O2fatL4j+F5WtjqtpGTJAP3gA+8vr+FcpoExWVWXKso3Aj0r23UjiaN0OB9QeGvEY1TQ3gvo18xVwwYY/MHpXrPhmGC20CxtbcII44VVQnTpXzD4e1GeXTfPdSQq/K6HcG9iOo/lXQeH/Hmu6KVNvIJoR1gl6Y9vSvk8RgpNtQFJKLufRrI3JHWmNggrIBg9Qa43wd8TdC1rZbXLmwvD/BLwGPse9dwhjlXfGyup7g5ry5QnTdpKzHGXVGTe2TIpaHLL1I7ismU7QV3de1dbsANZ2qaUlyrSQYSX07Gu/D4z7Mz18LmFvdqfec3JHlfm64rK8M/wCieJL+36LJtkH8jW7JGysYZl2svHNYlyotvFFpJ082NkPvjBrurLmoyXkdWLtOkzuoD8oqU4xVW0bMYNTjJOK+eZ88UfEepW+iaBf6xcnEVnbvM3PXAyB+J4r8+tR1C51TUtRv74k3N3K80hPXLEmvuT4pRjU9IHh/IIvB+9H+yOn6/wAq+PPHfh2bRtbniaIqYmKuMdvWvqeHZQhzX3ZEtznNMk2RyKeoAYU24QwXO9AcfeFQQkxy/mlaFmPtcXlfedBx7j0r6l6DWqNPSp9s0N1bfK6sDj0NfXPw11k6hoFlds2RIgB+o4Ir4508taXKhvuE9a+kvgneFdOFq7/uZfmjHv3FeDndFTpKXY1WqPo3w1eBGVSeG4rplfnrXm2m3LwxAEkgYKmu1s7vzbeOTP3lBrTIMTzU3SfQ5a0dbnS2UvA5q75vvXMw3u3vVkagcda+jRznz3/wi0maZL4TkkO1shO/Fd2b62XuKab+3I4IrxVTSPXc2cz4H0OPTbrU7hIghmkRAcdVUf8A1662JcD3qOHaUJUYB5qYHBr5PHS5q0mYyd2SIOM1Ih4pikEU8LnvivOkSPH1oZc/WmbWHemlpFPSoEO5Xg1HKOM0n2gA4YYpwdG4yKBERppPBB6VI6471C3FAFOzuGtrsxP9wnCmugjYOgYGuZ1MHcG/vDH4itTQrkyW4VjyvFMIuzNGSNWGCK85+I/hK01BWmlhBjbh8cEejD0INekd6gvIFuImRhkEc1pSqOnK6LPna7067slNndobiLBUTY4cejeh/nXkniPQX0DWUmtuLeZ91u3ZJP7h9j2r6y1bRlXcmwFDXB+JPCFtdxSwywho5Rg8dD2Psa9vC4/keuz3FszzzwjaPdxDU9JdY5c4nsn4BbuB6fTp9K7K2tLLUx5FzZS2Nz33Dbg+oJ4I+hNckmk6r4P1ZLn5riFztV+0q/3W9HHY969b8I6vYavaqbdlZhw0bjDKe4INLF1HH346ruVJXOFvtAfT3MMirMjdHA4q3pOu+JvDjrLY38ktuOtvNllx7dxXqj6Layw8QpgjkAVgap4W+Vjb/MvdT1rjjiozVpo5ZQcXdGp4S+Kuk6jtt9VjaxuOhLcoT7H/ABxXoFtPb3UQltpkkRhkFTmvnTVtCkt5i6xleeRitDw3quq6TKGsrpwo/gJyv5dqirhoP3oDjV7nu1/ZRXSfOMOPuuByK848dJNpN/p084+UXAUN2IORwa3PD/juG42w6nF5Mh43joa6PVNP0vxDpjW10qzwkhlIOGRh0YHsRU0cRKleEtjvpYlqLjujN0m4EsCt6itKI5Ga560trnRpvsdwd6f8spccMP8AGruvX/8AZ3h67vFPzpEQn+8eB+pricbysjmvY5+ynGs+Kr26PzQQt5MR9l4/nmuA+NPhET3n9pCPcsq+XLx09DXovgSyNppse4ZZ/mNbPiLTU1DTpYWUHcvcV20a7o1bxFFXR8C67YSafqU1s46Hg+4qLRZjBfpKv8DBseo716p8WvCU0dzNLHFh4jnGOteTwgx3G8jhQcivu8NXjXp3QW1O4l0uG782SAZjKiQD2PX8q7n4O6jLZ6kujXTbRuzBIfXt+def+EdT+z3FpLMwNqx8tmPQBuCDXpEWjO22az4ls2yHX+JOoP4cV52KlZOnPY2R9GaawmsgBydvWum0iQ/Yo1PYYri/AF4t7o8TklZNgDr6HvXX6b/qyB2rzMnl7PFcve5jVWhohyTxUqscdaroOanXpX2UWcrR86jxBcHufzqa21m5mmjjVjl2Cj8TXMI/GK3fB0P2jxDZRnkeYGI+nP8ASvBnJxi2epdHsMYCQqg7ACnLnpTOd1PXpivkqsrswJkwaXBPeo1+tO3c1zMkHeVBxzQt0h4cbaUOKbJGsgOQKgB5EUo4INVpbdlOUOKiktZI23ROR7UiXzxNsuIz9afoIk3yLw2aRpAw61IXjnTdG4+lU7hXXoOaQEOpcwMf7vNQ+H7jbdsmetF05aJlb0NZOi3AXUI8nngGrS0M76nfI2akHORVSNvlHNWI2yOtQbJle7tw4JxkVi3unpJuBXrXSnmqs0IJzVxlYe5w1zpELLJbXkKy28gwwYZFZ2n+BIrPURc2MzIRypz8yj0z/EPr+dehS2iSrhhmktbdonK4yBxWnt5JWTBaDLC2kjhAkJYgYORT5bcZzitBF4oljBHSsLiauczqmkW14hDxjPqOtcTqugy2ExdVzGTwwr1SSIEdOazr60WRCGXIPUVtTrOGhlOFzzeG3DLyAa1dIvb/AE2QNbzNs/uE8fhWncaPsctCOP7tV/srKcEEVpKakZpOJ01tqlprdr9lu8RSdQ3TafWsTxWkjC00iViWaXzJMdGUcCqggZSHUkMOhFatpcR3flxXSDzov9VIeo9vp7Vknyu5qpc2jNLTYRHEqKOAMCtTaDHg1Rs2KtsbgitBORWaeppFWPPPiD4civg8ioCxUj618r/EjwzNoOovcxxMYJTnkfdPpX27qduJYznrXmnxC8J2uq2TrJCH6kjHbvXs5dj3Qkk9gasfLel/8ePm20fnWcp23MIGTE3976e9elfD3XrnSY3tL20nu4HjKxXEPzgr6GsCb4feItG1yW40NXlh7YGeD2YHrXZeF/BHiB5lvyg06fILQAnY/vjtXr4zEUZx3Vn940z3H4ZQf8SkSMGU4BXIwcV2ehPvcqTXNeBlu10ZVvIRFMqbWA6celbHh2cLdDJ714+Dq8uJjLzFJXR1AjxTwMCkMi+tNMg9a+6uc1j5Sj611/wyi3+IhIR/q4Wb+n9a41HFeg/CiHP227PosYP6n+leBi3y0pM75bHf7uc1JGwJqEc1JGK+TnuYslDc0oIqOlUjpmsWIcSM05WU8ZpAv5VHJHnocGpETEN1HIqCVUf5XFM8yaI8gsKkWeOUYcYJ9aAKr2pjbfCxHfApZJGEeZRkVJPE6/PC/HpVOW5xlJl25/KjcRUvCMMU54rm9OkB1gRg5O/+tampzNatuzmNu9c94VmW48W3ESfN5Z3E/hn+tbwi+Vsze56fC/yL9KsRvx1rNSTAAzVmF81zs1L6vUhwy1UVuasI3FBSYhXB4pwA9PrTuoxQooK3BeDxTjyBSgDFGKBEbL61BLGCDVluRUcgNCAzpoB171Wktkk4ZR9a1JV45qDb2xQQ4mLcWLJ90ZFVHhx2IIOQa6UqfwqCS3ik4ZcH1p83cjlKdhMZUwT+8jHPuK2bZt0YNYr2721wsicgHp6itWzcA7R0IyPpQaxd0SzYIxWbPbK+QQCDWmRkmm7QapMo5Z9EWG4Lovyk5rRjtUZVymCK2GjDIRimCMenNVKTe4kLGBHavxjCH+VYukXBFyoB71tTAm3kX/YP8q5PSZf9OAB4zW9KXKkwOtbUmBIyeKT+029aozL+8NN2CvvoybSZlZHz7BuavVvheu3QZM9TMc/kK8ytkUOABXp/w440icdhL/SvFx+tFnXNWR1StyKlQ1XHNSJXzE9zBljtSFaFOTzStwRWLENV2U881MJFYc9aZ+FLgZpCHd+DkVHJErdVpx46U1mNAiB1ePO0kj0qCUpIMSLVtyStVZeVINAMw9ctFezlhDna6ke6n1Fcf8JY7gT6rd3ybZ1umtw3ZtuMkfpXZ6oP3DHniuB0y8uLe2lWKQjN3Ln/AL7NddO7pyRm97nqkR4znNXYW6Vxug31zIwR5Nw966e1kYrya5HGzNEzUU5qUHFVoGJxU4NSykTxt3NSjpVZSanjJIosNMcDTs0ylHrSGO9qawGKDSE0wInXjmomGO1WCOaYwGcU7AQBc02Ro0HznFSr3rF8RSOAiKxUM2CR16UrEvQvzNC64DK34023OApB+6cZrgZpH88kEgjuK6jw3PLNp7GRtxVsZP4VVtCYvU6HJp1MjPyCnZouaDhmgg9cdKAadmqQDFXczL6qa4TTspqbJz8rkfrXfxABs964t41TxFcqo48w1svhQdToZRkj3FR0/qq/SkNfdYWXNRi/JGb3P//Z"/><div>
 <div class="card-name">Loly Figueroa · <span class="lbl" data-en="Host" data-es="Anfitriona">Anfitriona</span></div>
@@ -817,6 +824,285 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <div class="card-actions">
 <a class="action-btn call" href="tel:+19392838676">📞 939-283-8676</a>
 <a class="action-btn ig-btn" href="https://www.instagram.com/dvine_touch" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-super" data-screen="super" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.7 9.1a1.6 1.6 0 0 1-1.6 1.4H6.3a1.6 1.6 0 0 1-1.6-1.4z"></path><path d="M7.6 10 10 4.6M16.4 10 14 4.6"></path><path d="M9.2 13.4v4.2M12 13.4v4.2M14.8 13.4v4.2"></path></svg></span><h2 class="lbl s-title" data-es="Supermercados" data-en="Supermarkets">Supermercados</h2></div><div class="cards"><div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
+<div class="card-top"><div class="card-icon">🛒</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/place/849H%2BQHX+Palma+Sola,+00745,+Puerto+Rico" rel="noopener noreferrer" target="_blank">Supermercado Único</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Near the house" data-es="Cerca de la casa">Cerca de la casa</span></span><span class="card-time">🚗 1 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">El más cercano. Desayunos, sándwiches, comestibles básicos. 6am–7pm.</span><span class="en">The closest one. Breakfast, sandwiches, basic groceries. 6am–7pm.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/place/849H%2BQHX+Palma+Sola,+00745,+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17878861420">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🛒</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=13760940218680465475" rel="noopener noreferrer" target="_blank">Supermercado Selectos</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado">Canóvanas</span><span class="card-time">🚗 8 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">PR-185. Lun–Sáb 7am–7pm · Dom 7am–5pm.</span><span class="en">PR-185. Mon–Sat 7am–7pm · Sun 7am–5pm.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://maps.google.com/?cid=13760940218680465475" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🛒</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=15585172332857890567" rel="noopener noreferrer" target="_blank">Supermercado Econo</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado">Canóvanas</span><span class="card-time">🚗 15 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Carr PR-3. Lun–Sáb 6am–10pm · Dom 8am–7pm.</span><span class="en">Carr PR-3. Mon–Sat 6am–10pm · Sun 8am–7pm.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://maps.google.com/?cid=15585172332857890567" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
+<div class="card-top"><div class="card-icon">🛒</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=587837725042293899" rel="noopener noreferrer" target="_blank">Walmart Supercenter</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado">Canóvanas</span><span class="card-time">🚗 15 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Todo en un lugar. Farmacia y óptica. Store #5802, Plaza Canóvanas. 6am–11pm todos los días.</span><span class="en">Everything in one place. Pharmacy and optical. Store #5802, Plaza Canóvanas. 6am–11pm daily.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://maps.google.com/?cid=587837725042293899" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17879572700">📞 787-957-2700</a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🛒</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/FAMCOOP+Carr+3+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">FAMCOOP</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Río Grande" data-es="Río Grande">Río Grande</span></span><span class="card-time">🚗 22 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Supermercado en Río Grande. Buena variedad y precios razonables.</span><span class="en">Supermarket in Río Grande. Good variety and fair prices.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/FAMCOOP+Carr+3+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17878096116">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
+</div>
+</div>
+<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
+<div class="card-top"><div class="card-icon">🛒</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Ralph%27s+Food+Warehouse+Carr+3+Km+24.5+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">Ralph's Food Warehouse</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado">Río Grande · 6am–10pm</span><span class="card-time">🚗 16 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Supermercado grande con gran variedad. Carr #3 Km 24.5.</span><span class="en">Large supermarket with great variety. Carr #3 Km 24.5.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/Ralph%27s+Food+Warehouse+Carr+3+Km+24.5+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17876570779">📞 787-657-0779</a>
+</div>
+</div>
+<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
+<div class="card-top"><div class="card-icon">📦</div><div>
+<div class="card-name"><a href="https://www.supermaxonline.com/shopping-home.html" rel="noopener noreferrer" target="_blank">SuperMax Online · Delivery</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Shop from your phone" data-es="Compra desde el celular">Compra desde el celular</span></span></div>
+</div></div>
+<div class="card-note"><span class="es">Ordena tu compra online y recíbela en la puerta. Mínimo $50. Envío: $10 ($50–$100) · $8 ($100–$150) · $6 (+$150). Pago con tarjeta de crédito. Mismos precios y ofertas que la tienda física: frescos, carnes, licores y deli.</span><span class="en">Order groceries online and get them delivered. $50 minimum. Delivery: $10 ($50–$100) · $8 ($100–$150) · $6 (+$150). Credit card payment. Same prices and specials as in-store: fresh produce, meats, liquors and deli. <em>(Site is in Spanish — tap your phone's browser "Translate" button (Safari or Chrome) to read it in English.)</em></span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.supermaxonline.com/shopping-home.html" rel="noopener noreferrer" target="_blank">🌐 <span class="lbl" data-en="Website" data-es="Sitio web">Sitio web</span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🏪</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Las+Picuas+123+Convenience+Store+Palmer+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">Las Picuas 123 Convenience Store</a></div>
+<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Palmer, Río Grande · basics" data-es="Palmer, Río Grande · básicos">Palmer, Río Grande · básicos</span></span><span class="card-time">🚗 27 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Tienda de conveniencia para esos artículos de último momento.</span><span class="en">Convenience store for those last minute items.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Las+Picuas+123+Convenience+Store+Palmer+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🌙</div><div>
+<div class="card-name"><a href="https://www.google.com/maps?q=18.44023,-66.0200" rel="noopener noreferrer" target="_blank">Supermercado Pueblo</a> <span class="badge-late">24/7</span></div>
+<div class="card-meta"><span class="card-tag tag-nocturno">Carolina · <span class="lbl" data-en="near airport" data-es="cerca aeropuerto">cerca aeropuerto</span></span><span class="card-time">🚗 24 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Abierto las 24 horas, los 7 días de la semana.</span><span class="en">Open 24 hours, 7 days a week.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps?q=18.44023,-66.0200" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17877916633">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
+</div>
+</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-breakfast" data-screen="breakfast" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 9.600h12v5.400a4.600 4.600 0 0 1-4.600 4.600H9.200A4.600 4.600 0 0 1 4.600 15z"/><path d="M16.600 11h1.200a2.500 2.500 0 0 1 0 5h-1.400M8.200 3.600v2.600M12.600 3.600v2.600"/></svg></span><h2 class="lbl s-title" data-es="Desayuno y café" data-en="Breakfast and coffee">Desayuno y café</h2></div><div class="cards"><div class="card">
+<div class="card-top"><div class="card-icon">🍳</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=2402914875345354676" rel="noopener noreferrer" target="_blank">Victoria Bistró Café ⭐4.7</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Brunch · until 4pm" data-es="Brunch · hasta 4pm">Brunch · hasta 4pm</span></span><span class="card-time">🚗 16 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">El mejor brunch de Canóvanas. French toast y eggs benedict.</span><span class="en">Best brunch in Canóvanas. French toast and eggs benedict.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://maps.google.com/?cid=2402914875345354676" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/victoriabistropr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🥐</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=8562276133288653426" rel="noopener noreferrer" target="_blank">Panadería Jireh</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Bakery · 6am–7pm" data-es="Panadería · 6am–7pm">Panadería · 6am–7pm</span></span><span class="card-time">🚗 11 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Desayunos, sándwiches, pastries y café puertorriqueño.</span><span class="en">Breakfast, sandwiches, pastries and Puerto Rican coffee.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://maps.google.com/?cid=8562276133288653426" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
+<div class="card-top"><div class="card-icon">🥞</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Bistro+Cafe+Ave+Isla+Verde+Esq+Jupiter+29+Carolina+PR" rel="noopener noreferrer" target="_blank">Bistro Café ⭐4.7</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Isla Verde · Brunch 7am–3pm" data-es="Isla Verde · Brunch 7am–3pm">Isla Verde · Brunch 7am–3pm</span></span><span class="card-time">🚗 ~36 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Desde 2011. French toast con Nutella, omelettes creativos y mimosas 2x1. Ave. Isla Verde Esq. Jupiter #29.</span><span class="en">Since 2011. Nutella French toast, creative omelettes and 2-for-1 mimosas. Ave. Isla Verde Esq. Jupiter #29.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/Bistro+Cafe+Ave+Isla+Verde+Esq+Jupiter+29+Carolina+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17876035757">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/bistrocaferest" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🥐</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Fusion+Bread+Coffee+Carr+944+Km+2.9+Gurabo+PR" rel="noopener noreferrer" target="_blank">Fusión Bread &amp; Coffee</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Gurabo · Brunch 6:30am–9pm" data-es="Gurabo · Brunch 6:30am–9pm">Gurabo · Brunch 6:30am–9pm</span></span><span class="card-time">🚗 ~27 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Brunch y coffee shop pet-friendly. Strawberry cheesecake pancakes. Carr. 944 Km 2.9, Bo. Hato Nuevo.</span><span class="en">Pet-friendly brunch and coffee shop. Strawberry cheesecake pancakes. Carr. 944 Km 2.9, Bo. Hato Nuevo.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/Fusion+Bread+Coffee+Carr+944+Km+2.9+Gurabo+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17877122929">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/fusionbreadcoffee" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">☕</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Latte+Factory+220+Ave+Manuel+Domenech+San+Juan+PR" rel="noopener noreferrer" target="_blank">Latte Factory</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Hato Rey · Brunch 7am–3pm" data-es="Hato Rey · Brunch 7am–3pm">Hato Rey · Brunch 7am–3pm</span></span><span class="card-time">🚗 ~44 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">"Los arquitectos del breakfast &amp; brunch". Pancakes esponjosos y waffles de guayaba. Ave. Manuel Domenech #220.</span><span class="en">"The architects of breakfast &amp; brunch". Fluffy pancakes and guava waffles. Ave. Manuel Domenech #220.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/Latte+Factory+220+Ave+Manuel+Domenech+San+Juan+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17877630572">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/lattefactorypr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🥞</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=16293139172679211889" rel="noopener noreferrer" target="_blank">Café El Secreto ⭐4.5</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant">Brunch · Carolina</span><span class="card-time">🚗 30 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Brunch creativo. Tacos de desayuno y pancakes de calabaza.</span><span class="en">Creative brunch. Breakfast tacos and pumpkin pancakes.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://maps.google.com/?cid=16293139172679211889" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/cafeelsecretoaychus" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🥞</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/IHOP+Los+Colobos+Carolina+Puerto+Rico" rel="noopener noreferrer" target="_blank">IHOP</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant">Los Colobos · Carolina</span><span class="card-time">🚗 19 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Desayunos americanos y pancakes.</span><span class="en">American breakfast and pancakes.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/IHOP+Los+Colobos+Carolina+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
+<div class="card-top"><div class="card-icon">🥗</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=13038462248460855283" rel="noopener noreferrer" target="_blank">Ekelekua Brunch ⭐4.7</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Río Grande · 7am–3pm" data-es="Río Grande · 7am–3pm">Río Grande · 7am–3pm</span></span><span class="card-time">🚗 18 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Brunch de primera. Benedictinos con pulled pork. El favorito local.</span><span class="en">Top-tier brunch. Pulled pork benedict. The local favorite.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://maps.google.com/?cid=13038462248460855283" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/ekelekuapr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🥐</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Rico+Pan+Bakery+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">Rico Pan Bakery</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant">Río Grande</span><span class="card-time">🚗 17 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Panadería local con pan fresco y pastelería.</span><span class="en">Local bakery with fresh bread and pastries.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Rico+Pan+Bakery+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🥐</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Amor+%2B+Harina+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">Amor + Harina</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Río Grande · Breakfast" data-es="Río Grande · Desayunos">Río Grande · Desayunos</span></span><span class="card-time">🚗 17 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Pan fresco, desayunos y almuerzos artesanales.</span><span class="en">Fresh bread, artisan breakfasts and lunches.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Amor+%2B+Harina+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🥞</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/48+Bakehouse+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">48 Bakehouse</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Río Grande · Breakfast" data-es="Río Grande · Desayunos">Río Grande · Desayunos</span></span><span class="card-time">🚗 17 min</span><span class="card-price price-1">$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Panadería y desayunos artesanales.</span><span class="en">Bakery and artisan breakfasts.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/48+Bakehouse+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-bars" data-screen="bars" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 5h14.800L12 13z"/><path d="M12 13v6.800M8 19.800h8M7.400 8h9.200"/></svg></span><h2 class="lbl s-title" data-es="Bares y noche" data-en="Bars and nightlife">Bares y noche</h2></div><div class="cards"><div class="card">
+<div class="card-top"><div class="card-icon">🍺</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=17404361694633080917" rel="noopener noreferrer" target="_blank">El Vaso Rojo</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Bar · Wed–Sun" data-es="Bar · Mié–Dom">Bar · Mié–Dom</span></span><span class="card-time">🚗 11 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Buena vibra, música en vivo los viernes. Ambiente familiar.</span><span class="en">Good vibes, live music on Fridays. Family-friendly.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://maps.google.com/?cid=17404361694633080917" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/elvasorojopr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🍷</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Karma%27s+Wine+Bar+Beer+Garden+The+Outlet+Canovanas" rel="noopener noreferrer" target="_blank">Karma's Wine Bar &amp; Beer Garden</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant">The Outlet · Canóvanas</span><span class="card-time">🚗 14 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Bar de vinos y cervezas dentro de The Outlet. Buen ambiente.</span><span class="en">Wine and beer bar inside The Outlet. Good vibe.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/Karma%27s+Wine+Bar+Beer+Garden+The+Outlet+Canovanas" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/karmasrestandbar" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🍽️</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/JC%27s+Bar+Grill+900+Calle+31+SO+Las+Lomas+San+Juan+PR" rel="noopener noreferrer" target="_blank">JC's Bar &amp; Grill</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Las Lomas · Wed–Sun" data-es="Las Lomas · Mié–Dom">Las Lomas · Mié–Dom</span></span><span class="card-time">🚗 ~37 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Desde 2004. Bar y restaurante con ambiente deportivo. Mié–Jue 11am–8pm, Vie 11am–10pm, Sáb–Dom 1pm–10pm.</span><span class="en">Since 2004. Sports bar and restaurant. Wed–Thu 11am–8pm, Fri 11am–10pm, Sat–Sun 1pm–10pm.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/JC%27s+Bar+Grill+900+Calle+31+SO+Las+Lomas+San+Juan+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17877927274">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/jcsrest" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
+<div class="card-top"><div class="card-icon">🌮</div><div>
+<div class="card-name"><a href="https://maps.google.com/?cid=2353059362817412972" rel="noopener noreferrer" target="_blank">La Placita de Santurce ⭐4.7</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Santurce · Nightlife" data-es="Santurce · Vida nocturna">Santurce · Vida nocturna</span></span><span class="card-time">🚗 48 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Ambiente, música en vivo, salsa y comida típica. Imperdible.</span><span class="en">Atmosphere, live music, salsa and local food. A must-do.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://maps.google.com/?cid=2353059362817412972" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/laplacita.pr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🍹</div><div>
+<div class="card-name"><a href="https://maps.app.goo.gl/PJS6Lo8ma" rel="noopener noreferrer" target="_blank">La Nueva Cobacha</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant">Américo Miranda, San Juan</span><span class="card-time">🚗 35 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Restaurante y bar con salones VIP para eventos privados y actividades corporativas.</span><span class="en">Restaurant and bar with VIP lounges for private events and corporate activities.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://maps.app.goo.gl/PJS6Lo8ma" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn call" href="tel:+17877830506">📞 787-783-0506</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/lanuevacobacha_" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🍷</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Lluvia+Deli+Bar+Artefacto+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">Lluvia Deli Bar &amp; Artefacto</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant">Río Grande</span><span class="card-time">🚗 17 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Deli bar con ambiente artístico y creativo.</span><span class="en">Deli bar with artistic, creative atmosphere.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Lluvia+Deli+Bar+Artefacto+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🍹</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/5+o%27Clock+Somewhere+Bar+Grill+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">5 o'Clock Somewhere Bar &amp; Grill</a></div>
+<div class="card-meta"><span class="card-tag tag-restaurant">Río Grande</span><span class="card-time">🚗 17 min</span><span class="card-price price-2">$$</span></div>
+</div></div>
+<div class="card-note"><span class="es">Bar y parrilla con ambiente relajado.</span><span class="en">Bar and grill with a relaxed atmosphere.</span></div>
+<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/5+o%27Clock+Somewhere+Bar+Grill+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
+</div>
+<div class="card">
+<div class="card-top"><div class="card-icon">🌃</div><div>
+<div class="card-name"><a href="https://www.google.com/maps/search/Downtown+Cupey+Trujillo+Alto+Puerto+Rico" rel="noopener noreferrer" target="_blank">Downtown Cupey</a></div>
+<div class="card-meta"><span class="card-tag tag-hangout">Trujillo Alto</span><span class="card-time">🚗 ~40 min</span></div>
+</div></div>
+<div class="card-note"><span class="es">Zona de restaurantes y ambiente nocturno en Trujillo Alto.</span><span class="en">Restaurant and nightlife area in Trujillo Alto.</span></div>
+<div class="card-actions">
+<a class="action-btn go-btn" href="https://www.google.com/maps/search/Downtown+Cupey+Trujillo+Alto+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a>
+<a class="action-btn ig-btn" href="https://www.instagram.com/downtowncupey" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
 </div>
 </div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-food" data-screen="food" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3v6.2a2.3 2.3 0 0 0 4.6 0V3"></path><path d="M8.5 3v18"></path><path d="M17.4 21V3c-2.3 1.3-3.6 4-3.6 7.2v3.3h3.6"></path></svg></span><h2 class="lbl s-title" data-es="Dónde comer" data-en="Where to eat">Dónde comer</h2></div><div class="chips"><button type="button" class="chip active" data-g="0"><span class="lbl " data-es="Canóvanas" data-en="Canóvanas">Canóvanas</span> <em>8</em></button><button type="button" class="chip" data-g="1"><span class="lbl " data-es="The Outlet" data-en="The Outlet">The Outlet</span> <em>5</em></button><button type="button" class="chip" data-g="4"><span class="lbl " data-es="Río Grande y Luquillo" data-en="Río Grande &amp; Luquillo">Río Grande y Luquillo</span> <em>12</em></button><button type="button" class="chip" data-g="3"><span class="lbl " data-es="Carolina y San Juan" data-en="Carolina &amp; San Juan">Carolina y San Juan</span> <em>10</em></button><button type="button" class="chip" data-g="2"><span class="lbl " data-es="Naguabo" data-en="Naguabo">Naguabo</span> <em>1</em></button><button type="button" class="chip" data-g="5"><span class="lbl " data-es="Abierto tarde y 24/7" data-en="Late night &amp; 24/7">Abierto tarde y 24/7</span> <em>3</em></button></div><div class="search"><input type="search" class="search-input" data-ph-es="Buscar restaurante..." data-ph-en="Search restaurants..." placeholder="Buscar restaurante..." aria-label="Buscar restaurante..."></div><div class="cards"><div class="card pick-card" data-g="0"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
 <div class="card-top"><div class="card-icon">🍲</div><div>
@@ -1183,285 +1469,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <a class="action-btn go-btn" href="https://www.google.com/maps/search/Los+Pinos+Cafe+2054+Calle+Loiza+San+Juan+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
 <a class="action-btn call" href="tel:+17876998554">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
 <a class="action-btn ig-btn" href="https://www.instagram.com/lospinoscafepr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-breakfast" data-screen="breakfast" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 9.600h12v5.400a4.600 4.600 0 0 1-4.600 4.600H9.200A4.600 4.600 0 0 1 4.600 15z"/><path d="M16.600 11h1.200a2.500 2.500 0 0 1 0 5h-1.400M8.200 3.600v2.600M12.600 3.600v2.600"/></svg></span><h2 class="lbl s-title" data-es="Desayuno y café" data-en="Breakfast and coffee">Desayuno y café</h2></div><div class="cards"><div class="card">
-<div class="card-top"><div class="card-icon">🍳</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=2402914875345354676" rel="noopener noreferrer" target="_blank">Victoria Bistró Café ⭐4.7</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Brunch · until 4pm" data-es="Brunch · hasta 4pm">Brunch · hasta 4pm</span></span><span class="card-time">🚗 16 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">El mejor brunch de Canóvanas. French toast y eggs benedict.</span><span class="en">Best brunch in Canóvanas. French toast and eggs benedict.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://maps.google.com/?cid=2402914875345354676" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/victoriabistropr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🥐</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=8562276133288653426" rel="noopener noreferrer" target="_blank">Panadería Jireh</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Bakery · 6am–7pm" data-es="Panadería · 6am–7pm">Panadería · 6am–7pm</span></span><span class="card-time">🚗 11 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Desayunos, sándwiches, pastries y café puertorriqueño.</span><span class="en">Breakfast, sandwiches, pastries and Puerto Rican coffee.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://maps.google.com/?cid=8562276133288653426" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
-<div class="card-top"><div class="card-icon">🥞</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Bistro+Cafe+Ave+Isla+Verde+Esq+Jupiter+29+Carolina+PR" rel="noopener noreferrer" target="_blank">Bistro Café ⭐4.7</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Isla Verde · Brunch 7am–3pm" data-es="Isla Verde · Brunch 7am–3pm">Isla Verde · Brunch 7am–3pm</span></span><span class="card-time">🚗 ~36 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Desde 2011. French toast con Nutella, omelettes creativos y mimosas 2x1. Ave. Isla Verde Esq. Jupiter #29.</span><span class="en">Since 2011. Nutella French toast, creative omelettes and 2-for-1 mimosas. Ave. Isla Verde Esq. Jupiter #29.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/Bistro+Cafe+Ave+Isla+Verde+Esq+Jupiter+29+Carolina+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17876035757">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/bistrocaferest" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🥐</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Fusion+Bread+Coffee+Carr+944+Km+2.9+Gurabo+PR" rel="noopener noreferrer" target="_blank">Fusión Bread &amp; Coffee</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Gurabo · Brunch 6:30am–9pm" data-es="Gurabo · Brunch 6:30am–9pm">Gurabo · Brunch 6:30am–9pm</span></span><span class="card-time">🚗 ~27 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Brunch y coffee shop pet-friendly. Strawberry cheesecake pancakes. Carr. 944 Km 2.9, Bo. Hato Nuevo.</span><span class="en">Pet-friendly brunch and coffee shop. Strawberry cheesecake pancakes. Carr. 944 Km 2.9, Bo. Hato Nuevo.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/Fusion+Bread+Coffee+Carr+944+Km+2.9+Gurabo+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17877122929">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/fusionbreadcoffee" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">☕</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Latte+Factory+220+Ave+Manuel+Domenech+San+Juan+PR" rel="noopener noreferrer" target="_blank">Latte Factory</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Hato Rey · Brunch 7am–3pm" data-es="Hato Rey · Brunch 7am–3pm">Hato Rey · Brunch 7am–3pm</span></span><span class="card-time">🚗 ~44 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">"Los arquitectos del breakfast &amp; brunch". Pancakes esponjosos y waffles de guayaba. Ave. Manuel Domenech #220.</span><span class="en">"The architects of breakfast &amp; brunch". Fluffy pancakes and guava waffles. Ave. Manuel Domenech #220.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/Latte+Factory+220+Ave+Manuel+Domenech+San+Juan+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17877630572">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/lattefactorypr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🥞</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=16293139172679211889" rel="noopener noreferrer" target="_blank">Café El Secreto ⭐4.5</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant">Brunch · Carolina</span><span class="card-time">🚗 30 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Brunch creativo. Tacos de desayuno y pancakes de calabaza.</span><span class="en">Creative brunch. Breakfast tacos and pumpkin pancakes.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://maps.google.com/?cid=16293139172679211889" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/cafeelsecretoaychus" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🥞</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/IHOP+Los+Colobos+Carolina+Puerto+Rico" rel="noopener noreferrer" target="_blank">IHOP</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant">Los Colobos · Carolina</span><span class="card-time">🚗 19 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Desayunos americanos y pancakes.</span><span class="en">American breakfast and pancakes.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/IHOP+Los+Colobos+Carolina+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
-<div class="card-top"><div class="card-icon">🥗</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=13038462248460855283" rel="noopener noreferrer" target="_blank">Ekelekua Brunch ⭐4.7</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Río Grande · 7am–3pm" data-es="Río Grande · 7am–3pm">Río Grande · 7am–3pm</span></span><span class="card-time">🚗 18 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Brunch de primera. Benedictinos con pulled pork. El favorito local.</span><span class="en">Top-tier brunch. Pulled pork benedict. The local favorite.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://maps.google.com/?cid=13038462248460855283" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/ekelekuapr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🥐</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Rico+Pan+Bakery+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">Rico Pan Bakery</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant">Río Grande</span><span class="card-time">🚗 17 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Panadería local con pan fresco y pastelería.</span><span class="en">Local bakery with fresh bread and pastries.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Rico+Pan+Bakery+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🥐</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Amor+%2B+Harina+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">Amor + Harina</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Río Grande · Breakfast" data-es="Río Grande · Desayunos">Río Grande · Desayunos</span></span><span class="card-time">🚗 17 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Pan fresco, desayunos y almuerzos artesanales.</span><span class="en">Fresh bread, artisan breakfasts and lunches.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Amor+%2B+Harina+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🥞</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/48+Bakehouse+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">48 Bakehouse</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Río Grande · Breakfast" data-es="Río Grande · Desayunos">Río Grande · Desayunos</span></span><span class="card-time">🚗 17 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Panadería y desayunos artesanales.</span><span class="en">Bakery and artisan breakfasts.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/48+Bakehouse+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-bars" data-screen="bars" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.600 5h14.800L12 13z"/><path d="M12 13v6.800M8 19.800h8M7.400 8h9.200"/></svg></span><h2 class="lbl s-title" data-es="Bares y noche" data-en="Bars and nightlife">Bares y noche</h2></div><div class="cards"><div class="card">
-<div class="card-top"><div class="card-icon">🍺</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=17404361694633080917" rel="noopener noreferrer" target="_blank">El Vaso Rojo</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Bar · Wed–Sun" data-es="Bar · Mié–Dom">Bar · Mié–Dom</span></span><span class="card-time">🚗 11 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Buena vibra, música en vivo los viernes. Ambiente familiar.</span><span class="en">Good vibes, live music on Fridays. Family-friendly.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://maps.google.com/?cid=17404361694633080917" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/elvasorojopr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🍷</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Karma%27s+Wine+Bar+Beer+Garden+The+Outlet+Canovanas" rel="noopener noreferrer" target="_blank">Karma's Wine Bar &amp; Beer Garden</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant">The Outlet · Canóvanas</span><span class="card-time">🚗 14 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Bar de vinos y cervezas dentro de The Outlet. Buen ambiente.</span><span class="en">Wine and beer bar inside The Outlet. Good vibe.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/Karma%27s+Wine+Bar+Beer+Garden+The+Outlet+Canovanas" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/karmasrestandbar" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🍽️</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/JC%27s+Bar+Grill+900+Calle+31+SO+Las+Lomas+San+Juan+PR" rel="noopener noreferrer" target="_blank">JC's Bar &amp; Grill</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Las Lomas · Wed–Sun" data-es="Las Lomas · Mié–Dom">Las Lomas · Mié–Dom</span></span><span class="card-time">🚗 ~37 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Desde 2004. Bar y restaurante con ambiente deportivo. Mié–Jue 11am–8pm, Vie 11am–10pm, Sáb–Dom 1pm–10pm.</span><span class="en">Since 2004. Sports bar and restaurant. Wed–Thu 11am–8pm, Fri 11am–10pm, Sat–Sun 1pm–10pm.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/JC%27s+Bar+Grill+900+Calle+31+SO+Las+Lomas+San+Juan+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17877927274">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/jcsrest" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
-<div class="card-top"><div class="card-icon">🌮</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=2353059362817412972" rel="noopener noreferrer" target="_blank">La Placita de Santurce ⭐4.7</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant"><span class="lbl" data-en="Santurce · Nightlife" data-es="Santurce · Vida nocturna">Santurce · Vida nocturna</span></span><span class="card-time">🚗 48 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Ambiente, música en vivo, salsa y comida típica. Imperdible.</span><span class="en">Atmosphere, live music, salsa and local food. A must-do.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://maps.google.com/?cid=2353059362817412972" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/laplacita.pr" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🍹</div><div>
-<div class="card-name"><a href="https://maps.app.goo.gl/PJS6Lo8ma" rel="noopener noreferrer" target="_blank">La Nueva Cobacha</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant">Américo Miranda, San Juan</span><span class="card-time">🚗 35 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Restaurante y bar con salones VIP para eventos privados y actividades corporativas.</span><span class="en">Restaurant and bar with VIP lounges for private events and corporate activities.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://maps.app.goo.gl/PJS6Lo8ma" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17877830506">📞 787-783-0506</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/lanuevacobacha_" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🍷</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Lluvia+Deli+Bar+Artefacto+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">Lluvia Deli Bar &amp; Artefacto</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant">Río Grande</span><span class="card-time">🚗 17 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Deli bar con ambiente artístico y creativo.</span><span class="en">Deli bar with artistic, creative atmosphere.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Lluvia+Deli+Bar+Artefacto+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🍹</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/5+o%27Clock+Somewhere+Bar+Grill+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">5 o'Clock Somewhere Bar &amp; Grill</a></div>
-<div class="card-meta"><span class="card-tag tag-restaurant">Río Grande</span><span class="card-time">🚗 17 min</span><span class="card-price price-2">$$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Bar y parrilla con ambiente relajado.</span><span class="en">Bar and grill with a relaxed atmosphere.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/5+o%27Clock+Somewhere+Bar+Grill+Rio+Grande+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🌃</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Downtown+Cupey+Trujillo+Alto+Puerto+Rico" rel="noopener noreferrer" target="_blank">Downtown Cupey</a></div>
-<div class="card-meta"><span class="card-tag tag-hangout">Trujillo Alto</span><span class="card-time">🚗 ~40 min</span></div>
-</div></div>
-<div class="card-note"><span class="es">Zona de restaurantes y ambiente nocturno en Trujillo Alto.</span><span class="en">Restaurant and nightlife area in Trujillo Alto.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/Downtown+Cupey+Trujillo+Alto+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn ig-btn" href="https://www.instagram.com/downtowncupey" rel="noopener noreferrer" target="_blank"><span aria-label="Instagram" class="ig-ico"></span></a>
-</div>
-</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-super" data-screen="super" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.7 9.1a1.6 1.6 0 0 1-1.6 1.4H6.3a1.6 1.6 0 0 1-1.6-1.4z"></path><path d="M7.6 10 10 4.6M16.4 10 14 4.6"></path><path d="M9.2 13.4v4.2M12 13.4v4.2M14.8 13.4v4.2"></path></svg></span><h2 class="lbl s-title" data-es="Supermercados" data-en="Supermarkets">Supermercados</h2></div><div class="cards"><div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
-<div class="card-top"><div class="card-icon">🛒</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/place/849H%2BQHX+Palma+Sola,+00745,+Puerto+Rico" rel="noopener noreferrer" target="_blank">Supermercado Único</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Near the house" data-es="Cerca de la casa">Cerca de la casa</span></span><span class="card-time">🚗 1 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">El más cercano. Desayunos, sándwiches, comestibles básicos. 6am–7pm.</span><span class="en">The closest one. Breakfast, sandwiches, basic groceries. 6am–7pm.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/place/849H%2BQHX+Palma+Sola,+00745,+Puerto+Rico" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17878861420">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🛒</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=13760940218680465475" rel="noopener noreferrer" target="_blank">Supermercado Selectos</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado">Canóvanas</span><span class="card-time">🚗 8 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">PR-185. Lun–Sáb 7am–7pm · Dom 7am–5pm.</span><span class="en">PR-185. Mon–Sat 7am–7pm · Sun 7am–5pm.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://maps.google.com/?cid=13760940218680465475" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🛒</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=15585172332857890567" rel="noopener noreferrer" target="_blank">Supermercado Econo</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado">Canóvanas</span><span class="card-time">🚗 15 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Carr PR-3. Lun–Sáb 6am–10pm · Dom 8am–7pm.</span><span class="en">Carr PR-3. Mon–Sat 6am–10pm · Sun 8am–7pm.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://maps.google.com/?cid=15585172332857890567" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
-<div class="card-top"><div class="card-icon">🛒</div><div>
-<div class="card-name"><a href="https://maps.google.com/?cid=587837725042293899" rel="noopener noreferrer" target="_blank">Walmart Supercenter</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado">Canóvanas</span><span class="card-time">🚗 15 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Todo en un lugar. Farmacia y óptica. Store #5802, Plaza Canóvanas. 6am–11pm todos los días.</span><span class="en">Everything in one place. Pharmacy and optical. Store #5802, Plaza Canóvanas. 6am–11pm daily.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://maps.google.com/?cid=587837725042293899" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17879572700">📞 787-957-2700</a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🛒</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/FAMCOOP+Carr+3+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">FAMCOOP</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Río Grande" data-es="Río Grande">Río Grande</span></span><span class="card-time">🚗 22 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Supermercado en Río Grande. Buena variedad y precios razonables.</span><span class="en">Supermarket in Río Grande. Good variety and fair prices.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/FAMCOOP+Carr+3+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17878096116">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
-</div>
-</div>
-<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
-<div class="card-top"><div class="card-icon">🛒</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Ralph%27s+Food+Warehouse+Carr+3+Km+24.5+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">Ralph's Food Warehouse</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado">Río Grande · 6am–10pm</span><span class="card-time">🚗 16 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Supermercado grande con gran variedad. Carr #3 Km 24.5.</span><span class="en">Large supermarket with great variety. Carr #3 Km 24.5.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps/search/Ralph%27s+Food+Warehouse+Carr+3+Km+24.5+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17876570779">📞 787-657-0779</a>
-</div>
-</div>
-<div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
-<div class="card-top"><div class="card-icon">📦</div><div>
-<div class="card-name"><a href="https://www.supermaxonline.com/shopping-home.html" rel="noopener noreferrer" target="_blank">SuperMax Online · Delivery</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Shop from your phone" data-es="Compra desde el celular">Compra desde el celular</span></span></div>
-</div></div>
-<div class="card-note"><span class="es">Ordena tu compra online y recíbela en la puerta. Mínimo $50. Envío: $10 ($50–$100) · $8 ($100–$150) · $6 (+$150). Pago con tarjeta de crédito. Mismos precios y ofertas que la tienda física: frescos, carnes, licores y deli.</span><span class="en">Order groceries online and get them delivered. $50 minimum. Delivery: $10 ($50–$100) · $8 ($100–$150) · $6 (+$150). Credit card payment. Same prices and specials as in-store: fresh produce, meats, liquors and deli. <em>(Site is in Spanish — tap your phone's browser "Translate" button (Safari or Chrome) to read it in English.)</em></span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.supermaxonline.com/shopping-home.html" rel="noopener noreferrer" target="_blank">🌐 <span class="lbl" data-en="Website" data-es="Sitio web">Sitio web</span></a>
-</div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🏪</div><div>
-<div class="card-name"><a href="https://www.google.com/maps/search/Las+Picuas+123+Convenience+Store+Palmer+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">Las Picuas 123 Convenience Store</a></div>
-<div class="card-meta"><span class="card-tag tag-supermercado"><span class="lbl" data-en="Palmer, Río Grande · basics" data-es="Palmer, Río Grande · básicos">Palmer, Río Grande · básicos</span></span><span class="card-time">🚗 27 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Tienda de conveniencia para esos artículos de último momento.</span><span class="en">Convenience store for those last minute items.</span></div>
-<div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/Las+Picuas+123+Convenience+Store+Palmer+Rio+Grande+PR" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div>
-<div class="card">
-<div class="card-top"><div class="card-icon">🌙</div><div>
-<div class="card-name"><a href="https://www.google.com/maps?q=18.44023,-66.0200" rel="noopener noreferrer" target="_blank">Supermercado Pueblo</a> <span class="badge-late">24/7</span></div>
-<div class="card-meta"><span class="card-tag tag-nocturno">Carolina · <span class="lbl" data-en="near airport" data-es="cerca aeropuerto">cerca aeropuerto</span></span><span class="card-time">🚗 24 min</span><span class="card-price price-1">$</span></div>
-</div></div>
-<div class="card-note"><span class="es">Abierto las 24 horas, los 7 días de la semana.</span><span class="en">Open 24 hours, 7 days a week.</span></div>
-<div class="card-actions">
-<a class="action-btn go-btn" href="https://www.google.com/maps?q=18.44023,-66.0200" rel="noopener noreferrer" target="_blank">🚀 GO</a>
-<a class="action-btn call" href="tel:+17877916633">📞 <span class="lbl" data-en="Call" data-es="Llamar">Llamar</span></a>
 </div>
 </div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-malls" data-screen="malls" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div><a class="pill pdf" href="guia-infinity-house-es.pdf" target="_blank" rel="noopener">⬇ PDF</a></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.400 8h13.200l1 12.200H4.400z"/><path d="M8.600 10.600V7.200a3.400 3.400 0 0 1 6.800 0v3.400"/></svg></span><h2 class="lbl s-title" data-es="Centros comerciales" data-en="Shopping malls">Centros comerciales</h2></div><div class="cards"><div class="card pick-card"><span class="pick lbl" data-en="★ Infinity Pick" data-es="★ Infinity Pick">★ Infinity Pick</span>
 <div class="card-top"><div class="card-icon">🛍️</div><div>
