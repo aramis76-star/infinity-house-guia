@@ -73,6 +73,7 @@ html[data-lang="en"] main .es{display:none}
 .card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .card-tag,.card-time,.card-price{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#edf2ea;color:var(--green)}
 .card-time{background:var(--soft);color:#6f6a56}
+.ev-fecha{margin:0 0 12px;font-size:.85rem;color:#6f6a56}
 .card-price{background:#fbf3d9;color:#7a6417}
 .badge-late{font-size:.62rem;font-weight:800;background:#1c1c1a;color:#fff;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:middle}
 .card-note{margin-top:11px;color:#5b5747;font-size:.86rem;line-height:1.5}
@@ -2024,7 +2025,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <div class="card-note"><span class="es">Playa urbana cerca del Viejo San Juan. Aguas tranquilas, ideal para nadar.</span><span class="en">Urban beach near Old San Juan. Calm waters, great for swimming.</span></div><div class="addr">📍 Puerta de Tierra, San Juan</div>
 <div class="beach-info"><span class="beach-badge lifeguard-yes">🛟 <span class="lbl" data-en="Lifeguard: Yes" data-es="Salvavidas: Sí">Salvavidas: Sí</span></span><span class="beach-badge flag-blue">🚩 <span class="lbl" data-en="Blue flag" data-es="Bandera azul">Bandera azul</span></span></div>
 <div class="card-actions"><a class="action-btn go-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Balneario+El+Escambr%C3%B3n+San+Juan+PR&amp;query_place_id=ChIJpw1uJiJvA4wRR8msA7TzA7o" rel="noopener noreferrer" target="_blank">🚀 GO</a></div>
-</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-events" data-screen="events" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect height="15.5" rx="2.6" width="16" x="4" y="5"></rect><path d="M8.2 3v4M15.8 3v4M4 10h16"></path><g fill="currentColor" stroke="none"><circle cx="8.3" cy="13.4" r=".9"></circle><circle cx="12" cy="13.4" r=".9"></circle><circle cx="15.7" cy="13.4" r=".9"></circle><circle cx="8.3" cy="16.9" r=".9"></circle><circle cx="12" cy="16.9" r=".9"></circle><circle cx="15.7" cy="16.9" r=".9"></circle></g></svg></span><h2 class="lbl s-title" data-es="Eventos" data-en="Events">Eventos</h2></div><div class="cards"><div class="card">
+</div></div><p class="empty" hidden><span class="lbl " data-es="Sin resultados." data-en="No results.">Sin resultados.</span></p><a class="pill again" href="#home">← <span class="lbl " data-es="Volver al menú" data-en="Back to menu">Volver al menú</span></a></div></section><section class="screen" id="s-events" data-screen="events" hidden><div class="bar"><div class="bar-l"><a class="pill back" href="#home">← <span class="lbl " data-es="Menú" data-en="Menu">Menú</span></a></div></div><div class="in"><div class="s-head"><span class="tb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect height="15.5" rx="2.6" width="16" x="4" y="5"></rect><path d="M8.2 3v4M15.8 3v4M4 10h16"></path><g fill="currentColor" stroke="none"><circle cx="8.3" cy="13.4" r=".9"></circle><circle cx="12" cy="13.4" r=".9"></circle><circle cx="15.7" cy="13.4" r=".9"></circle><circle cx="8.3" cy="16.9" r=".9"></circle><circle cx="12" cy="16.9" r=".9"></circle><circle cx="15.7" cy="16.9" r=".9"></circle></g></svg></span><h2 class="lbl s-title" data-es="Eventos" data-en="Events">Eventos</h2></div><p id="ev-fecha" class="ev-fecha" hidden></p><div class="cards"><div class="card">
 <div class="card-top"><div class="card-icon">🌴</div><div>
 <div class="card-name"><a href="https://www.discoverpuertorico.com" rel="noopener noreferrer" target="_blank">Discover Puerto Rico</a></div>
 <div class="card-meta"><span class="card-tag tag-evento"><span class="lbl" data-en="Travel guide" data-es="Guía turística">Guía turística</span></span></div>
@@ -2407,7 +2408,7 @@ function copyText(txt) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(old); else old();
 }
 /* ---------- buscador de toda la guía ---------- */
-let jump = null, runSearch = null;
+let jump = null, runSearch = null, indexCard = null;
 function reveal(el) {
   const sc = el.closest('.screen'), g = el.dataset.g, si = $('.search-input', sc);
   if (si) si.value = '';
@@ -2435,6 +2436,7 @@ function initSearch() {
       if (name) idx.push({ el, h, name, n: both(name.parentNode), t: both(el) });
     });
   });
+  indexCard = el => { const h = $('.s-title', el.closest('.screen')), name = $('.card-name', el); idx.push({ el, h, name, n: both(name.parentNode), t: both(el) }); };
   const box = $('#gs'), out = $('#gr'), tiles = $('#tiles');
   runSearch = () => {
     const words = norm(box.value.trim()).split(/\s+/).filter(Boolean);
@@ -2447,7 +2449,7 @@ function initSearch() {
       .filter(x => { const m = $('.card-name a', x.i.el), k = x.i.el.classList.contains('card') && m ? m.href : x.i.name.textContent.trim() + x.i.h.textContent; return !seen.has(k) && seen.add(k); }).slice(0, 12);
     hits.forEach(({ i }) => {
       const b = document.createElement('button'), d = document.createElement('span'), s = document.createElement('small');
-      b.type = 'button'; b.className = 'gr-i'; d.textContent = i.name.textContent.trim();
+      b.type = 'button'; b.className = 'gr-i'; d.textContent = ($('.' + currentLang, i.name) || i.name).textContent.trim();
       if (i.el !== i.h.closest('.screen')) { s.textContent = i.h.textContent; d.appendChild(s); }
       b.appendChild(d);
       b.addEventListener('click', () => { jump = i.el; location.hash = i.h.closest('.screen').dataset.screen; });
@@ -2524,8 +2526,45 @@ function copyLink(e) {
 }
 function shareNative(e) { e.preventDefault(); if (navigator.share) navigator.share({ title: 'Infinity House', text: shareText(), url: SHARE_URL }).catch(() => {}); }
 
+/* ---------- eventos al día: se leen de eventos.json (se actualiza solo) ---------- */
+function loadEvents() {
+  const box = $('#s-events .cards');
+  if (!box || !window.fetch) return;
+  const two = (cls, es, en) => { const d = document.createElement('span'); d.className = cls; [['es', es], ['en', en]].forEach(([l, t]) => { const x = document.createElement('span'); x.className = l; x.textContent = t; d.appendChild(x); }); return d; };
+  const day = (iso, l, o) => new Date(iso + 'T12:00:00Z').toLocaleDateString(l, Object.assign({ timeZone: 'UTC' }, o));
+  const when = (e, l) => {
+    const o = { weekday: 'short', day: 'numeric', month: 'short' };
+    let t = day(e.inicio, l, o); if (e.fin > e.inicio) t += ' – ' + day(e.fin, l, o);
+    if (e.hora) { const [h, m] = e.hora.split(':'); t += ' · ' + (h % 12 || 12) + ':' + m + (h < 12 ? ' a.m.' : ' p.m.'); }
+    return t;
+  };
+  fetch('eventos.json?t=' + Math.floor(Date.now() / 6e5)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
+    const today = new Date(Date.now() - 144e5).toISOString().slice(0, 10); /* hora de Puerto Rico */
+    const first = box.firstElementChild;
+    const list = data.eventos.filter(e => e.fin >= today && /^https:\/\//.test(e.url)).sort((a, b) => a.inicio < b.inicio ? -1 : a.inicio > b.inicio ? 1 : 0);
+    list.forEach(e => {
+      const c = document.createElement('div'); c.className = 'card';
+      c.innerHTML = '<div class="card-top"><div class="card-icon"></div><div><div class="card-name"><a target="_blank" rel="noopener noreferrer"></a></div><div class="card-meta"></div></div></div><div class="card-note"></div><div class="addr"></div><div class="card-actions"><a class="action-btn go-btn" target="_blank" rel="noopener noreferrer"></a></div>';
+      $('.card-icon', c).textContent = e.icono || '🎉';
+      $$('a', c).forEach(a => { a.href = e.url; });
+      $('.card-name a', c).appendChild(two('', e.titulo_es, e.titulo_en));
+      $('.card-meta', c).append(two('card-tag tag-evento', when(e, 'es'), when(e, 'en')), two('card-time', e.costo_es, e.costo_en));
+      $('.card-note', c).appendChild(two('', e.nota_es, e.nota_en));
+      $('.addr', c).textContent = '📍 ' + e.lugar;
+      $('.go-btn', c).appendChild(two('', '🌐 Ver detalles', '🌐 See details'));
+      box.insertBefore(c, first);
+      if (indexCard) indexCard(c);
+    });
+    if (list.length) {
+      const p = $('#ev-fecha'), d = data.actualizado.slice(0, 10), o = { day: 'numeric', month: 'long' };
+      p.appendChild(two('', 'Actualizado el ' + day(d, 'es', o) + '. Confirma fecha y hora antes de salir.', 'Updated ' + day(d, 'en', o) + '. Confirm date and time before you go.')); p.hidden = false;
+    }
+  }).catch(() => {});
+}
+
 function initApp() {
   initExtras();
+  loadEvents();
   $$('.lang-btn[data-l]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
   $$('.screen').forEach(sc => {
     $$('.chip', sc).forEach(ch => ch.addEventListener('click', () => {
