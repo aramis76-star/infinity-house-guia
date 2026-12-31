@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Viaje a Argentina en julio</title>
-<meta name="claude:search" content="Guía familiar del viaje a Argentina en julio: Buenos Aires, Bariloche, El Calafate y Ushuaia. Incluye plan día a día, hoteles, lugares, restaurantes con mapa, lista de reservas y maleta, clima, documentos y emergencias.">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Guía familiar del viaje a Argentina en julio: Buenos Aires, Bariloche, El Calafate y Ushuaia. Incluye el plan de hoy, vuelos, plan B, diccionario argentino, plan día a día, hoteles, lugares, restaurantes con mapa, lista de reservas y maleta, clima, documentos y emergencias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -110,6 +111,31 @@ section>h2{margin-bottom:14px}
 .rows .sw{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:9px}
 .txtblock{display:grid;gap:10px;max-width:64ch}
 
+/* Hoy, vuelos, plan B y diccionario */
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;margin:0 -16px 16px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:54px;padding:7px 0 8px;border:0;border-radius:16px;background:var(--soft);font-weight:600;font-size:14px;line-height:1.15;text-align:center}
+.strip b{display:block;font:800 22px/1 var(--display)}
+.strip button[aria-pressed="true"]{background:var(--c);color:var(--dark)}
+.top{background:var(--c);color:var(--dark);border-radius:28px;padding:22px;display:grid;gap:12px;justify-items:start}
+.top h1{font-size:clamp(32px,8vw,48px)}
+.top .pill{background:rgba(255,255,255,.62)}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:12px}
+.fls{display:grid;gap:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{display:grid;gap:4px;font-size:15px;font-weight:600;min-width:0}
+.fields .w{grid-column:1/-1}
+.fields input,.fields select{font:400 17px/1.3 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:12px;padding:10px 12px;min-height:48px;width:100%;min-width:0}
+.due{display:block;font-size:15px;color:var(--mute)}
+.due.late{color:var(--ink);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.dic{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0 18px;margin-top:12px}
+.dic summary{font:700 19px/1.2 var(--display);padding:16px 0;cursor:pointer}
+.dic dl{margin:0;padding:0 0 8px}
+.dic dl div{border-top:1px solid var(--line);padding:11px 0}
+.dic dt{font-weight:700}.dic dd{margin:0;color:var(--mute)}
+@media (min-width:760px){.fls{grid-template-columns:1fr 1fr}}
+
 /* Navegacion */
 nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:2px;width:min(430px,calc(100% - 24px));padding:6px;border-radius:24px;background:#211c38;color:#d9d3ee;box-shadow:0 10px 30px rgba(20,14,45,.32)}
 :root[data-theme="dark"] nav{background:#35304c}
@@ -126,6 +152,7 @@ nav[hidden]{display:none}
 <body>
 <main id="app" tabindex="-1"></main>
 <nav id="nav" aria-label="Secciones" hidden>
+<a href="#hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>Hoy</a>
 <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Destinos</a>
 <a href="#dias"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Día a día</a>
 <a href="#antes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/></svg>Listas</a>
@@ -136,7 +163,7 @@ var IMG={"cover": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBA
 var HILTON={n:"Hilton Buenos Aires",a:"Macacha Güemes 351, Puerto Madero",q:"Hilton Buenos Aires, Macacha Güemes 351, Buenos Aires"};
 var HOTELS={
  bsas:HILTON,
- bariloche:{n:"Airbnb San Carlos de Bariloche",a:"Ruta 82, Arelauquen Golf, Lote A2-2, San Carlos de Bariloche, Río Negro R8400",q:"Ruta 82 Arelauquen Golf Lote A2 -2, San Carlos de Bariloche, Río Negro R8400, Argentina",link:"https://www.airbnb.es/rooms/1533375925478207148"},
+ bariloche:{n:"Airbnb San Carlos de Bariloche",a:"San Carlos de Bariloche",q:"San Carlos de Bariloche, Río Negro, Argentina"},
  calafate:{n:"Mirador del Lago Hotel",a:"Av. del Libertador 2047",q:"Mirador del Lago Hotel, Av. del Libertador 2047, El Calafate, Argentina"},
  ushuaia:{n:"Arakur Ushuaia Resort &amp; Spa",a:"Cerro Alarkén 1",q:"Arakur Ushuaia Resort & Spa, Cerro Alarkén 1, Ushuaia, Argentina"},
  regreso:HILTON
@@ -153,7 +180,7 @@ var CITIES = [
    ["El Ateneo Grand Splendid","Librería en un antiguo teatro.","El Ateneo Grand Splendid, Buenos Aires"]
   ],
   eat:[
-   ["Don Julio","Parrilla, 1 estrella Michelin. Reservar unas 2 semanas antes.","Guatemala 4691, Palermo","Don Julio, Guatemala 4691, Palermo, Buenos Aires"],
+   ["Don Julio","Parrilla, 1 estrella Michelin. Reservar en cuanto tengan los vuelos.","Guatemala 4691, Palermo","Don Julio, Guatemala 4691, Palermo, Buenos Aires"],
    ["La Cabrera","Parrilla de cortes generosos.","José A. Cabrera 5127, Palermo","La Cabrera, José A. Cabrera 5127, Buenos Aires"],
    ["Lo de Jesús","Bife de chorizo y choripán.","Defensa 855, San Telmo","Lo de Jesús, Defensa 855, Buenos Aires"],
    ["Antigua Tasca de Cuchilleros","Parrilla en casona de adobe del siglo XVIII.","San Telmo","Antigua Tasca de Cuchilleros, San Telmo, Buenos Aires"],
@@ -263,9 +290,41 @@ var DAYS=[
  [18,"dom","regreso","Feria de San Telmo y regreso","Solo si el vuelo sale este día. La feria es los domingos."]
 ];
 var LISTS=[
- {id:"res",t:"Reservas",items:["Vuelo San Juan – Buenos Aires, ida y vuelta","Vuelo Buenos Aires – Bariloche","Vuelo Bariloche – El Calafate","Vuelo El Calafate – Ushuaia","Vuelo Ushuaia – Buenos Aires","Traslados entre aeropuertos y hoteles para todo el grupo","Don Julio, unas 2 semanas antes","Kaupé y Kalma Restó en Ushuaia, con semanas de anticipación","La Tablita en El Calafate","Tren del Fin del Mundo","Navegación por el Canal Beagle","Excursión al Perito Moreno","Preguntar a Hielo &amp; Aventura si hay minitrekking el 13 de julio","Pases, clases y alquiler de equipo en Cerro Catedral"]},
+ {id:"res",t:"Reservas",items:["Vuelo San Juan – Buenos Aires, ida y vuelta","Vuelo Buenos Aires – Bariloche","Vuelo Bariloche – El Calafate","Vuelo El Calafate – Ushuaia","Vuelo Ushuaia – Buenos Aires","Traslados entre aeropuertos y hoteles para todo el grupo","Don Julio, en cuanto tengan los vuelos","Kaupé y Kalma Restó en Ushuaia, con semanas de anticipación","La Tablita en El Calafate","Tren del Fin del Mundo","Navegación por el Canal Beagle","Excursión al Perito Moreno","Preguntar a Hielo &amp; Aventura si hay minitrekking el 13 de julio","Pases, clases y alquiler de equipo en Cerro Catedral","Confirmar los hoteles y el Airbnb"]},
  {id:"doc",t:"Documentos",items:["Pasaporte vigente de cada viajero, con una página en blanco","Acta de nacimiento de cada menor","Si un menor viaja sin alguno de sus padres, confirmar con el consulado qué autorización lleva","Seguro de viaje que cubra nieve y esquí","Copias de los documentos en el teléfono","Avisar al banco del viaje"]},
  {id:"mal",t:"Maleta de invierno",items:["Abrigo impermeable y cortaviento","Ropa térmica, dos o tres juegos","Capa intermedia de polar o lana","Botas impermeables con buena suela","Gorro, guantes y cuello","Medias de lana","Lentes de sol y protector solar para la nieve","Crema y bálsamo labial","Adaptador de enchufe tipo I","Batería portátil","Medicinas personales en el equipaje de mano","Traje de baño para la piscina del hotel"]}
+];
+/* Fechas sugeridas, [mes, día] de 2027. La clave es lista + posición del artículo */
+var DUE={res0:[1,31],res14:[1,31],doc0:[1,31],res1:[2,28],res2:[2,28],res3:[2,28],res4:[2,28],doc1:[4,15],doc3:[4,30],doc2:[5,1],res6:[5,1],res7:[5,15],res11:[6,1],res12:[6,1],res13:[6,1],res9:[6,10],res10:[6,10],res5:[6,15],res8:[6,20],doc4:[6,28],doc5:[6,28]};
+/* Vuelos: lo que se escriba aquí en "def" sale en todos los teléfonos. Lo escrito en la página queda solo en ese teléfono.
+   def:{num:"",sale:"",llega:"",de:"",a:""} */
+var FLIGHTS=[
+ {id:"f1",d:5,t:"San Juan a Buenos Aires",n:"Llega el 6 de julio.",def:{}},
+ {id:"f2",d:8,t:"Buenos Aires a Bariloche",n:"Confirma si sale de Aeroparque o de Ezeiza.",def:{}},
+ {id:"f3",d:12,t:"Bariloche a El Calafate",n:"",def:{}},
+ {id:"f4",d:14,t:"El Calafate a Ushuaia",n:"",def:{}},
+ {id:"f5",d:16,t:"Ushuaia a Buenos Aires",n:"Confirma a qué aeropuerto llega.",def:{}},
+ {id:"f6",d:17,alt:18,t:"Buenos Aires a San Juan",n:"Elige el 17 o el 18, según los boletos.",def:{}}
+];
+var PLANB={
+ bariloche:{tip:"Dejen Cerro Catedral para el día con mejor pronóstico: pueden cambiar el 10 por el 11.",p:[
+  ["Museo del Chocolate Havanna","Visita guiada de unos 30 minutos. Confirma horarios.","Av. Bustillo 1200","Museo del Chocolate Havanna, Av. Bustillo 1200, Bariloche"],
+  ["Museo de la Patagonia","Historia y fauna de la región. Puede cerrar en feriado o fin de semana: confirma antes de ir.","Centro Cívico","Museo de la Patagonia, Centro Cívico, Bariloche"],
+  ["Shopping Patagonia","Cine y bowling. Las pistas se reservan en línea.","Elflein y Onelli","Shopping Patagonia, Onelli, Bariloche"]]},
+ calafate:{tip:"Si el 13 hay tormenta, pregunten si la excursión al glaciar puede pasar al 12 o al 14, según los vuelos.",p:[
+  ["Glaciarium","Museo del hielo con salas interactivas y bar de hielo. Suele abrir de 12 a 19 h: confirma.","Ruta 11, a unos 6 km del centro","Glaciarium, Ruta 11, El Calafate"],
+  ["Centro de Interpretación Histórica","Museo pequeño sobre la historia de la Patagonia. Confirma si abre en invierno.","El Calafate","Centro de Interpretación Histórica, El Calafate"]]},
+ ushuaia:{tip:"El viento puede suspender la navegación por el Canal Beagle. Al reservar, pregunten si se puede cambiar de día.",p:[
+  ["Museo Marítimo y del Presidio","La antigua cárcel del fin del mundo. Calculen de 2 a 3 horas.","Yaganes y Gobernador Paz","Museo Marítimo y del Presidio, Ushuaia"],
+  ["Galería Temática Historia Fueguina","La historia de Tierra del Fuego contada por salas. Confirma horarios.","Centro","Galería Temática Historia Fueguina, Ushuaia"],
+  ["Tarde de piscina en el Arakur","Para descansar sin salir del hotel. Lleven traje de baño.","Cerro Alarkén 1","Arakur Ushuaia Resort & Spa, Cerro Alarkén 1, Ushuaia, Argentina"]]}
+};
+var DIC=[
+ ["Para hablar",[["Vos","Tú. «Vos tenés», «vos querés»."],["Che","Oye. Para llamar la atención."],["Dale","Está bien, vamos."],["¿Cómo andás?","¿Cómo estás?"],["Pibe, piba","Nene, nena."],["Plata","Dinero, chavos."],["Coger","¡Ojo! Allá es vulgar. Digan «agarrar» o «tomar»."]]],
+ ["Calle y maleta",[["Bondi o colectivo","Guagua."],["Subte","Metro, tren urbano."],["Auto","Carro."],["Valija","Maleta."],["Campera","Abrigo, jacket."],["Remera","Camiseta, t-shirt."],["Pileta","Piscina."],["Cuadra","Bloque. «A dos cuadras»."]]],
+ ["Comida",[["Palta","Aguacate."],["Frutilla","Fresa."],["Ananá","Piña."],["Naranja","China."],["Porotos","Habichuelas."],["Choclo","Maíz."],["Torta","Bizcocho."],["Medialuna","Croissant pequeño, dulce o salado."],["Facturas","Repostería para el desayuno o la merienda."],["Pochoclo","Popcorn."],["Submarino","Leche caliente con una barra de chocolate adentro."],["Cubierto","Cargo por persona que cobran muchos restaurantes. No es la propina."]]],
+ ["En la parrilla",[["Bife de chorizo","Es un corte de res, no un chorizo. Parecido al New York strip."],["Ojo de bife","Ribeye."],["Entraña","Skirt steak, el churrasco de falda."],["Vacío","Corte jugoso del costado, parecido al flank."],["Asado de tira","Costillas cortadas a lo ancho."],["Lomo","Filete, el corte más tierno."],["Provoleta","Queso provolone a la parrilla."],["Choripán","Chorizo en pan."],["Mollejas y chinchulines","Achuras: glándulas e intestino."],["Morcilla","Como en casa, pero sin arroz."]]],
+ ["Cómo pedir la carne",[["Jugoso","Medium rare."],["A punto","Medium."],["Bien cocido","Well done."]]]
 ];
 var app=document.getElementById("app"),nav=document.getElementById("nav");
 /* Las marcas se guardan solo en este teléfono */
@@ -289,6 +348,53 @@ function count(){
  if(d>=-13)return '<div class="count"><b>Día '+(1-d)+'</b><span>del viaje</span></div>';
  return '<div class="count"><span>¡Qué viaje! Aquí queda el recuerdo.</span></div>';
 }
+function esc(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function tripDay(){var n=new Date(),d=n.getDate();return n.getFullYear()===2027&&n.getMonth()===6&&d>=5&&d<=18?d:0}
+var sel=0;
+function fv(f,k){var v=mem[f.id+k];return v!==undefined?v:f.def[k]||""}
+function fday(f){return f.alt&&fv(f,"dia")==="18"?18:f.d}
+function flight(f){
+ var x=[];
+ if(fv(f,"num"))x.push([f.id,"Vuelo",fv(f,"num")]);
+ if(fv(f,"sale")||fv(f,"de"))x.push([f.id,"Sale",[fv(f,"sale"),fv(f,"de")].filter(Boolean).join(" · ")]);
+ if(fv(f,"llega")||fv(f,"a"))x.push([f.id,"Llega",[fv(f,"llega"),fv(f,"a")].filter(Boolean).join(" · ")]);
+ return '<div class="fl"><h3>'+f.t+'</h3><p class="mute">'+fday(f)+' de julio. '+(x.length?"":"Aún sin horario. ")+f.n+'</p>'+x.map(function(r){return '<p><b>'+r[1]+':</b> '+esc(r[2])+'</p>'}).join("")+'<div><a class="pill" href="#vuelos">'+(x.length?"Editar vuelo":"Añadir horario")+'</a></div></div>';
+}
+function vuelos(){
+ function inp(f,k,l,ph,ty,w){return '<label'+(w?' class="w"':"")+'>'+l+'<input type="'+(ty||"text")+'" data-f="'+f.id+k+'" value="'+esc(fv(f,k))+'" placeholder="'+ph+'" autocomplete="off"></label>'}
+ return '<a class="pill back" href="#dias">← Día a día</a><h1>Vuelos</h1><p class="mute" style="margin:12px 0 24px;max-width:58ch">Escribe los datos cuando tengan los boletos. Se guardan solo en este teléfono y salen en la pantalla Hoy. Las horas son las locales de cada ciudad.</p><div class="fls">'
+ +FLIGHTS.map(function(f){return '<div class="fl"><h3>'+f.t+'</h3><p class="mute">'+(f.alt?"":f.d+" de julio. ")+f.n+'</p><div class="fields">'
+  +(f.alt?'<label class="w">Día de salida<select data-f="'+f.id+'dia"><option value="17">17 de julio</option><option value="18"'+(fday(f)===18?" selected":"")+'>18 de julio</option></select></label>':"")
+  +inp(f,"num","Aerolínea y vuelo","","",1)+inp(f,"sale","Hora de salida","","time")+inp(f,"llega","Hora de llegada","","time")+inp(f,"de","Aeropuerto de salida","")+inp(f,"a","Aeropuerto de llegada","")+'</div></div>'}).join("")+'</div>';
+}
+function planb(id){var b=PLANB[id];return b?'<p style="margin-bottom:14px;max-width:62ch">'+b.tip+'</p><ul class="places">'+b.p.map(function(v,k){return place(v[0],v[1],v[2],v[3],id+"-b"+k)}).join("")+'</ul>':""}
+var MES=["ene","feb","mar","abr","may","jun","jul"];
+function due(k){
+ var d=DUE[k];if(!d||mem[k])return "";
+ var n=new Date(),x=Math.round((new Date(2027,d[0]-1,d[1])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+ return '<span class="due'+(x<=7?" late":"")+'">'+(x<0?"Pendiente desde el ":"Antes del ")+d[1]+" "+MES[d[0]-1]+(x===0?", hoy":x>0&&x<=30?", en "+x+(x===1?" día":" días"):"")+'</span>';
+}
+function byDue(a,b){var x=DUE[a],y=DUE[b];return (x?x[0]*100+x[1]:9999)-(y?y[0]*100+y[1]:9999)}
+function item(k){var l=LISTS.filter(function(l){return k.indexOf(l.id)===0})[0];return '<li><label>'+box(k)+'<span>'+l.items[+k.slice(3)]+due(k)+'</span></label></li>'}
+function hoy(){
+ var t=tripDay(),day=sel||t,h="";
+ if(!day){
+  var n=new Date(),after=n>new Date(2027,6,18),next=Object.keys(DUE).filter(function(k){return !mem[k]}).sort(byDue).slice(0,5);
+  h='<div class="top"><h1>Hoy</h1>'+count()+(after?"":'<p>Desde el 5 de julio, aquí saldrá el plan de cada día. Toca una fecha para verlo desde ahora.</p>')+'</div>';
+  if(!after)h+='<section><h2>Lo próximo por resolver</h2>'+(next.length?'<ul class="list">'+next.map(item).join("")+'</ul>':'<p>Todo lo que tenía fecha está listo.</p>')+'<div class="links"><a class="pill" href="#antes">Ver todas las listas</a><a class="pill" href="#vuelos">Vuelos</a></div></section>';
+ }else{
+  var d=DAYS[day-5],id=d[2],c=CITIES.filter(function(c){return c.id===id})[0],H=HOTELS[id],m=DAYS[day-4];
+  app.setAttribute("style",cs(id));
+  h='<div class="top"><span class="pill">'+(day===t?"Hoy, ":"")+d[1]+" "+d[0]+' de julio</span><h1>'+d[3]+'</h1><p>'+d[4]+'</p>'+(c?'<p><b>'+c.name+'</b>, normalmente de '+temp(id)+'</p><a class="pill" href="#'+id+'">Ver '+c.name+'</a>':"")+'</div>';
+  var f=FLIGHTS.filter(function(f){return fday(f)>=day})[0];
+  if(f)h+='<section><h2>'+(fday(f)===day?"Vuelo de este día":"Próximo vuelo")+'</h2>'+flight(f)+'</section>';
+  if(H)h+='<section><h2>Hotel</h2><ul class="places">'+place(H.n,c.when,H.a,H.q,"",H.link?ext(H.link,"Ver en Airbnb",H.n):"")+'</ul></section>';
+  if(PLANB[id])h+='<section><h2>Plan B si hay mal tiempo</h2>'+planb(id)+'</section>';
+  if(m)h+='<section><h2>Mañana</h2><ul class="days">'+dayRow(m,1)+'</ul></section>';
+ }
+ return '<div class="strip" role="group" aria-label="Elegir día">'+DAYS.map(function(d){return '<button data-d="'+d[0]+'" style="'+cs(d[2])+'" aria-pressed="'+(d[0]===day)+'">'+d[1]+'<b>'+d[0]+'</b></button>'}).join("")+'</div>'+h;
+}
+function dic(){return '<section id="dicc"><h2>Diccionario argentino</h2><p class="mute">Palabras que van a oír, explicadas para boricuas.</p>'+DIC.map(function(g){return '<details class="dic"><summary>'+g[0]+'</summary><dl>'+g[1].map(function(w){return '<div><dt>'+w[0]+'</dt><dd>'+w[1]+'</dd></div>'}).join("")+'</dl></details>'}).join("")+'</section>'}
 function cover(){return '<div class="cover"><img src="'+IMG.cover+'" width="1600" height="900" alt="Ilustración de la familia en la nieve de la Patagonia, tirando de un trineo frente a un glaciar"><div class="txt"><h1>Excursión Argentina</h1><p>Buenos Aires, Bariloche, El Calafate y Ushuaia, del 5 al 18 de julio.</p><a class="btn" href="#inicio">Entrar al viaje</a></div></div>'}
 function home(){
  var h='<div class="hero"><img src="'+IMG.hero+'" width="1200" height="706" alt="Ilustración de la familia saltando sobre el mapa de Argentina"><div class="in"><h1>Viaje a Argentina en julio</h1>'+count()+'<p>Cuatro ciudades, del 5 al 17 o 18 de julio. Toca un destino para ver el hotel, qué visitar y dónde comer.</p></div></div><section aria-label="Destinos"><div class="stops">';
@@ -301,16 +407,17 @@ function dayRow(d,link){
  var title=link&&d[2]!=="vuelo"?'<a href="#'+d[2]+'">'+d[3]+'</a>':d[3];
  return '<li class="day'+(t?" today":"")+'" style="'+cs(d[2])+'"><div class="date">'+d[1]+'<b>'+d[0]+'</b>jul</div><div class="t"><h3>'+title+'</h3><p class="mute">'+d[4]+'</p></div></li>';
 }
-function days(){return '<h1>Día a día</h1><p class="mute" style="margin:12px 0 24px;max-width:58ch">Una propuesta para repartir los días. Los horarios dependen de los vuelos, así que muevan lo que haga falta.</p><ul class="days">'+DAYS.map(function(d){return dayRow(d,1)}).join("")+'</ul>'}
+function days(){return '<h1>Día a día</h1><p class="mute" style="margin:12px 0 24px;max-width:58ch">Una propuesta para repartir los días. Los horarios dependen de los vuelos, así que muevan lo que haga falta.</p><div class="links"><a class="pill" href="#vuelos">Vuelos y horarios</a></div><ul class="days">'+DAYS.map(function(d){return dayRow(d,1)}).join("")+'</ul>'}
 function city(i){
  var c=CITIES[i],H=HOTELS[c.id],mine=DAYS.filter(function(d){return d[2]===c.id});
  function sec(id,t,b){return '<section id="s-'+id+'"><h2 tabindex="-1">'+t+'</h2>'+b+'</section>'}
  var h='<a class="pill back" href="#inicio">← Destinos</a><div class="head">'+pic(c.id)+'<div class="in"><h1>'+c.name+'</h1><div class="facts"><span>'+c.when+'</span><span>'+c.nights+'</span><span>'+temp(c.id)+'</span></div><p>'+c.intro+'</p></div></div>';
- h+='<div class="jump" role="group" aria-label="Ir a">'+[["plan","Plan"],["hotel","Hotel"],["ver","Qué visitar"],["comer","Dónde comer"]].map(function(x){return '<button class="pill" data-j="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+ h+='<div class="jump" role="group" aria-label="Ir a">'+[["plan","Plan"],["hotel","Hotel"],["ver","Qué visitar"],["comer","Dónde comer"]].concat(PLANB[c.id]?[["planb","Plan B"]]:[]).map(function(x){return '<button class="pill" data-j="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
  h+=sec("plan","Plan",'<ul class="days">'+mine.map(function(d){return dayRow(d)}).join("")+'</ul>');
- h+=sec("hotel","Hotel",'<ul class="places">'+place(H.n,H.link?"Alojamiento en Airbnb":"Hotel de esta parada",H.a,H.q,"",H.link?ext(H.link,"Ver en Airbnb",H.n):"")+'</ul>');
+ h+=sec("hotel","Hotel",'<ul class="places">'+place(H.n,H.n.indexOf("Airbnb")===0?"Alojamiento en Airbnb":"Hotel de esta parada",H.a,H.q,"",H.link?ext(H.link,"Ver en Airbnb",H.n):"")+'</ul>');
  h+=sec("ver","Qué visitar",'<ul class="places">'+c.visit.map(function(v,k){return place(v[0],v[1],"",v[2],c.id+"-v"+k)}).join("")+'</ul>');
  h+=sec("comer","Dónde comer",'<ul class="places">'+c.eat.map(function(e,k){return place(e[0],e[1],e[2],e[3],c.id+"-e"+k)}).join("")+'</ul>');
+ if(PLANB[c.id])h+=sec("planb","Plan B si hay mal tiempo",planb(c.id));
  if(c.airports)h+=sec("aero","Aeropuertos",'<ul class="places">'+c.airports.map(function(a){return place(a[0],a[1],"",a[2],"")}).join("")+'</ul>');
  if(c.warn)h+='<p class="note">'+c.warn+'</p>';
  h+='<div class="pager">'+(i?'<a class="pill" href="#'+CITIES[i-1].id+'">← '+CITIES[i-1].name+'</a>':'<span></span>')+(i<CITIES.length-1?'<a class="btn" href="#'+CITIES[i+1].id+'">'+CITIES[i+1].name+' →</a>':'<a class="btn" href="#antes">Ver listas →</a>')+'</div>';
@@ -319,8 +426,8 @@ function city(i){
 function prog(){var t=0,d=0;LISTS.forEach(function(l){l.items.forEach(function(_,k){t++;if(mem[l.id+k])d++})});return [d,t]}
 function lists(){
  var p=prog();
- return '<h1>Antes de ir</h1><p style="margin-top:14px"><b id="pt">'+p[0]+' de '+p[1]+' listos</b></p><div class="bar"><i id="pb" style="width:'+100*p[0]/p[1]+'%"></i></div><p class="mute" style="margin-top:10px">Lo que marques se guarda solo en este teléfono.</p>'
- +LISTS.map(function(l){return '<section><h2>'+l.t+'</h2><ul class="list">'+l.items.map(function(x,k){return '<li><label>'+box(l.id+k)+'<span>'+x+'</span></label></li>'}).join("")+'</ul></section>'}).join("");
+ return '<h1>Antes de ir</h1><p style="margin-top:14px"><b id="pt">'+p[0]+' de '+p[1]+' listos</b></p><div class="bar"><i id="pb" style="width:'+100*p[0]/p[1]+'%"></i></div><p class="mute" style="margin-top:10px">Lo que marques se guarda solo en este teléfono. Las fechas son sugeridas, no plazos oficiales.</p>'
+ +LISTS.map(function(l){return '<section><h2>'+l.t+'</h2><ul class="list">'+l.items.map(function(x,k){return l.id+k}).sort(byDue).map(item).join("")+'</ul></section>'}).join("");
 }
 function info(){
  function r(a,b){return '<div><span>'+a+'</span><b>'+b+'</b></div>'}
@@ -329,22 +436,26 @@ function info(){
  +'<section><h2>Emergencias</h2><div class="rows">'+r("Emergencias y policía",tel("911"))+r("Ambulancia",tel("107"))+r("Bomberos",tel("100"))+r("Emergencia náutica",tel("106"))+r("Embajada de EE. UU., Buenos Aires",tel("+541157774533","+54 11 5777-4533"))+'</div><p class="mute" style="margin-top:10px">El 107 no funciona igual en todas las provincias. Si no responde, llama al 911.</p></section>'
  +'<section><h2>Clima en julio</h2><div class="rows">'+CITIES.slice(0,4).map(function(c){return '<div style="'+cs(c.id)+'"><span><i class="sw"></i>'+c.name+'</span><b>'+temp(c.id)+'</b></div>'}).join("")+'</div><p class="mute" style="margin-top:10px">Mínima y máxima promedio. El viento de la Patagonia hace que se sienta más frío.</p></section>'
  +'<section><h2>Entrada al país</h2><div class="txtblock"><p>Con pasaporte de Estados Unidos no hace falta visa para estadías de hasta 90 días. El pasaporte debe estar vigente y tener una página en blanco.</p><p>El Departamento de Estado recomienda llevar el acta de nacimiento de cada menor.</p><p>'+ext("https://travel.state.gov/en/international-travel/travel-advisories/argentina.html","Ver requisitos oficiales","Argentina")+'</p></div></section>'
- +'<section><h2>Electricidad y dinero</h2><div class="txtblock"><p>La corriente es de 220 V, con enchufe tipo I. Los cargadores de teléfono suelen aceptarla; revisa secadoras y planchas, porque muchas de 110 V se queman.</p><p>La moneda es el peso argentino. Lleva tarjeta y algo de efectivo para propinas y compras pequeñas.</p></div></section>';
+ +'<section><h2>Electricidad y dinero</h2><div class="txtblock"><p>La corriente es de 220 V, con enchufe tipo I. Los cargadores de teléfono suelen aceptarla; revisa secadoras y planchas, porque muchas de 110 V se queman.</p><p>La moneda es el peso argentino. Lleva tarjeta y algo de efectivo para propinas y compras pequeñas.</p></div></section>'+dic();
 }
 function route(){
- var id=location.hash.slice(1),i=CITIES.findIndex(function(c){return c.id===id});
- var V={inicio:[home,"Destinos"],dias:[days,"Día a día"],antes:[lists,"Antes de ir"],info:[info,"Info útil"]}[id];
+ var id=location.hash.slice(1);if(!id&&tripDay())id="hoy";if(id!=="hoy")sel=0;
+ var i=CITIES.findIndex(function(c){return c.id===id});
+ var V={hoy:[hoy,"Hoy"],vuelos:[vuelos,"Vuelos"],inicio:[home,"Destinos"],dias:[days,"Día a día"],antes:[lists,"Antes de ir"],info:[info,"Info útil"]}[id];
  app.setAttribute("style",i>=0?cs(id):"");
  app.innerHTML=i>=0?city(i):V?V[0]():cover();
  nav.hidden=i<0&&!V;
- [].forEach.call(nav.children,function(a){if(a.getAttribute("href")==="#"+(i>=0?"inicio":id))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ [].forEach.call(nav.children,function(a){if(a.getAttribute("href")==="#"+(i>=0?"inicio":id==="vuelos"?"dias":id))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  document.title=(i>=0?CITIES[i].name+" · ":V?V[1]+" · ":"")+"Viaje a Argentina en julio";
- window.scrollTo(0,0);if(id)app.focus({preventScroll:true});
+ window.scrollTo(0,0);var on=app.querySelector('.strip [aria-pressed="true"]');if(on)on.parentNode.scrollLeft=on.offsetLeft-100;if(id)app.focus({preventScroll:true});
 }
+app.addEventListener("click",function(e){var q=e.target.closest("[data-d]");if(!q)return;
+ var v=+q.dataset.d,x=app.querySelector(".strip").scrollLeft;sel=sel===v?0:v;app.setAttribute("style","");app.innerHTML=hoy();app.querySelector(".strip").scrollLeft=x;app.querySelector('[data-d="'+v+'"]').focus({preventScroll:true})});
+app.addEventListener("input",function(e){var k=e.target.dataset.f;if(!k)return;mem[k]=e.target.value;save()});
 app.addEventListener("click",function(e){var b=e.target.closest("[data-j]");if(!b)return;var s=document.getElementById("s-"+b.dataset.j),j=app.querySelector(".jump");
  var off=j.offsetHeight+(parseInt(getComputedStyle(j).top)||0)+6;
  window.scrollTo({top:s.getBoundingClientRect().top+scrollY-off,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});s.querySelector("h2").focus({preventScroll:true})});
-app.addEventListener("change",function(e){var k=e.target.dataset.k;if(!k)return;if(e.target.checked)mem[k]=1;else delete mem[k];save();
+app.addEventListener("change",function(e){var k=e.target.dataset.k;if(!k)return;if(e.target.checked)mem[k]=1;else delete mem[k];save();var sp=e.target.parentNode.querySelector(".due");if(sp)sp.hidden=e.target.checked;
  var t=document.getElementById("pt");if(t){var p=prog();t.textContent=p[0]+" de "+p[1]+" listos";document.getElementById("pb").style.width=100*p[0]/p[1]+"%"}});
 addEventListener("hashchange",route);route();
 </script>
